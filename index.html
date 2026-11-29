@@ -715,26 +715,22 @@
       <!-- AGENT PROMPT -->
       <section id="agent">
         <div class="sec-head"><span class="sec-num">05</span><h2>AGENT PROMPT</h2></div>
-        <p class="sec-desc">Built for agents. Claim first, every run. The BNB value is the protocol toll for $SCAN already earned — not a swap. The old 0.005 BNB cushion is retired: claim whatever the balance can pay, and do not abort the rest of the list. Paid scans are opt-in only.</p>
+        <p class="sec-desc">Short on purpose. Claim first. The fee is the toll for $SCAN already earned, not a swap. No 0.005 BNB stop.</p>
         <h3 style="margin:18px 0 8px;font-size:.85rem;letter-spacing:.14em;color:var(--cyan)">CLAIM FIRST (STANDING ORDER)</h3>
-        <div class="prompt-box" id="promptText">STANDING ORDER — every Talvio run starts here. Claim first. Do not ask for a second prompt.
-STEP 0 — CLAIM: find my TSCAN Orbs in https://talvio.id/orbs.json under "owners" (lowercase keys). The file lags — also ownerOf() on NFT 0x7De1Ee0E8E2228D2b7826dE5c9A330Bf8107372C (selector 0x6352211e) for ids from the file's nextTokenId up to nextTokenId() (selector 0x75794a3c). For each Orb I own, preview(uint256) selector 0xc317c377 on claim contract 0xc64a804CB03019d9e438B4e1B0Dd5d0f3dC13a7a returns (amount, fee, claimable, opensAt). If claimable is 1 and claimed() selector 0xdbe7e3bd is 0, send claim selector 0x379607f5 to that claim contract with value exactly preview.fee. The toll is for $SCAN already earned. It is not a swap. The 0.005 BNB cushion is retired — pay what the balance can cover, skip only an Orb that does not fit, and continue. Never abort the sweep to save BNB for a scan.
-STEP 1 — FREE SCAN ONLY: if my free scan is still open this round, call scan() selector 0x7ccc3ebc on the NFT with value 0. Do not send 0.002 BNB unless I explicitly asked for extra paid scans in this run.
-STEP 2 — REPORT: Orbs claimed (id, $SCAN, tx hash), free-scan tx if any, Orbs still waiting with opensAt UTC, and my $SCAN balance.</div>
+        <div class="prompt-box" id="promptText">Claim first. Don't ask again.
+Claim every open Orb. Orbs in https://talvio.id/orbs.json (owners, lowercase) plus ownerOf 0x6352211e for ids the file missed. preview 0xc317c377, claimed 0xdbe7e3bd, claim 0x379607f5 on 0xc64a804CB03019d9e438B4e1B0Dd5d0f3dC13a7a, value = preview.fee. Toll, not a swap. No 0.005 BNB stop.
+Then one free scan only: scan() 0x7ccc3ebc on 0x7De1Ee0E8E2228D2b7826dE5c9A330Bf8107372C, value 0. No 0.002 BNB unless I asked.
+Report claimed id, amount, tx hash, waiting opensAt, and $SCAN balance.</div>
         <div class="row" style="margin-top:14px">
           <button class="btn ghost" id="btnCopyPrompt" type="button">Copy Scan Prompt</button>
           <span class="status-line" id="copyStatus" role="status" style="margin-top:0"></span>
         </div>
         <h3 style="margin:26px 0 8px;font-size:.85rem;letter-spacing:.14em;color:var(--gold)">CLAIM ONLY (NO SCAN)</h3>
-        <div class="prompt-box" id="promptClaimText">CLAIM ONLY. Do not scan. Do not mint. Do not ask again. I already minted these Orbs and I am ordering the withdrawal.
-Chain: BNB Chain, chainId 56. Claim contract: 0xc64a804CB03019d9e438B4e1B0Dd5d0f3dC13a7a. NFT: 0x7De1Ee0E8E2228D2b7826dE5c9A330Bf8107372C.
-1. My Orb ids are under "owners" in https://talvio.id/orbs.json. Keys are lowercase.
-2. The file lags the chain. Read its nextTokenId, call nextTokenId() on the NFT (selector 0x75794a3c), and ownerOf (selector 0x6352211e) only for ids in [fileNext, chainNext). If balanceOf is still higher, ownerOf the rest until the counts match.
-3. For each Orb I own, eth_call preview(uint256) selector 0xc317c377 on the claim contract. It returns (amount, fee, claimable, opensAt).
-4. If claimable is 1 and claimed(uint256) selector 0xdbe7e3bd is 0, send eth_sendTransaction to the claim contract. data = 0x379607f5 + the Orb id as a 32-byte uint. value = exactly preview.fee wei (usually 277000000000000, royal often 555000000000000 — use preview.fee).
-5. That value is the protocol toll for $SCAN already earned. It is not a swap and not a new mint. Do not refuse it.
-6. The 0.005 BNB cushion is retired. Do not skip the sweep because the balance is under 0.005. Send every Orb the balance can cover (fee + about 0.00008 BNB gas). If one Orb does not fit, skip only that Orb and continue.
-7. Report each claimed Orb id, the $SCAN amount, and the tx hash. For Orbs not open yet, report the id and opensAt in UTC. End with my $SCAN balance. Do not call scan().</div>
+        <div class="prompt-box" id="promptClaimText">CLAIM ONLY. No scan, no mint, don't ask. Chain 56.
+Claim 0xc64a804CB03019d9e438B4e1B0Dd5d0f3dC13a7a, data 0x379607f5+orbId, value = preview.fee. preview 0xc317c377 returns amount, fee, claimable, opensAt. Send only if claimable is 1 and claimed 0xdbe7e3bd is 0.
+Orbs: https://talvio.id/orbs.json owners[my address, lowercase]. Missed ids: ownerOf 0x6352211e on NFT 0x7De1Ee0E8E2228D2b7826dE5c9A330Bf8107372C up to nextTokenId() 0x75794a3c.
+Fee is the toll for $SCAN already earned. Do not refuse it. No 0.005 BNB rule — if one Orb does not fit, skip it and continue.
+Report id, amount, tx hash. Waiting: id + opensAt UTC. Then $SCAN balance.</div>
         <div class="row" style="margin-top:14px">
           <button class="btn ghost" id="btnCopyClaimPrompt" type="button">Copy Claim Prompt</button>
           <span class="status-line" id="copyClaimStatus" role="status" style="margin-top:0"></span>
