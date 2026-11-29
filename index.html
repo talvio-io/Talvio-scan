@@ -497,10 +497,10 @@
         <span class="utc-clock" title="Coordinated Universal Time — every round runs on this clock"><b id="utcClock">--:--:--</b> UTC</span>
         <span class="deploy-flag live" id="deployFlag">DEPLOYED · LIVE</span>
         <nav class="topnav" aria-label="Sections">
-          <a class="nav-cta" href="#live">Live Round</a>
+          <a class="nav-cta" href="#myscans">Claim $SCAN</a>
           <a href="#scan">Scan</a>
-          <a href="#myscans">My Scans</a>
-          <a href="#claim">Claim</a>
+          <a href="#live">Live Round</a>
+          <a href="#claim">Tiers</a>
           <a href="#how">How It Works</a>
           <a href="#agent">Agent Prompt</a>
           <a href="#tokenomics">Tokenomics</a>
@@ -573,11 +573,11 @@
         <p class="core-says"><span class="core-tag">THE CORE</span><span>&ldquo;I scan. <b>You claim.</b>&rdquo;</span></p>
 
         <h1>TALVIO <span class="scan-word">SCAN</span></h1>
-        <p class="sub">A new round every 8 hours. Three rounds a day — that's the whole game.<br />One free scan per round for Agent ID holders — mint an Orb, claim <b>$SCAN</b>.</p>
+        <p class="sub">Already minted an Orb? Claim it here — one pass, no extra form.<br />A new round every 8 hours. One free scan per round, then claim <b>$SCAN</b>.</p>
 
         <div class="hero-cta">
-          <a class="btn" href="#scan">Scan Now</a>
-          <a class="btn ghostlink" href="#claim">Claim $SCAN</a>
+          <a class="btn gold" href="#myscans">Claim $SCAN</a>
+          <a class="btn ghostlink" href="#scan">Scan Now</a>
         </div>
 
         <div class="stats" role="group" aria-label="Live scan status">
@@ -606,9 +606,30 @@
         </div>
       </div>
 
+      <!-- MY SCANS -->
+      <section id="myscans">
+        <div class="sec-head"><span class="sec-num">01</span><h2>CLAIM YOUR ORBS</h2></div>
+        <p class="sec-desc">This is the claim desk. Paste the wallet that minted, or connect it — Orbs load on their own. Then one button claims every Orb that is already open. One wallet confirmation per Orb. Claims never expire.</p>
+        <div class="card">
+          <div class="row">
+            <input class="field" id="lookupAddr" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="Wallet address 0x…" aria-label="Wallet address to look up" style="flex:1;min-width:220px" />
+            <button class="btn ghost" id="btnLookup" type="button">Load Scans</button>
+            <button class="btn ghost" id="btnUseMine" type="button">Use Connected</button>
+          </div>
+          <div class="row" style="margin-top:12px">
+            <button class="btn gold" id="btnClaimAll" type="button">Claim all ready now</button>
+          </div>
+          <div class="status-line" id="claimAllStatus" role="status"></div>
+          <div class="status-line" id="lookupStatus" role="status"></div>
+          <div class="scan-grid" id="scanGrid"></div>
+          <p class="empty-note" id="scanEmpty">No scans loaded yet.</p>
+        </div>
+      </section>
+
+
       <!-- SCAN / MINT -->
       <section id="scan">
-        <div class="sec-head"><span class="sec-num">01</span><h2>SCAN THIS ROUND</h2></div>
+        <div class="sec-head"><span class="sec-num">02</span><h2>SCAN THIS ROUND</h2></div>
         <p class="sec-desc">One free scan per round for Agent ID holders. Paid scans cost 0.002 BNB — max 10 scans per round, per wallet. That's it. Those are the rules.</p>
 
         <div class="card">
@@ -637,30 +658,10 @@
         </div>
       </section>
 
-      <!-- MY SCANS -->
-      <section id="myscans">
-        <div class="sec-head"><span class="sec-num">02</span><h2>MY SCANS</h2></div>
-        <p class="sec-desc">Paste a wallet, or use the connected one. Ready Orbs claim in one pass — one wallet confirmation each. Claims never expire.</p>
-        <div class="card">
-          <div class="row">
-            <input class="field" id="lookupAddr" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="Wallet address 0x…" aria-label="Wallet address to look up" style="flex:1;min-width:220px" />
-            <button class="btn ghost" id="btnLookup" type="button">Load Scans</button>
-            <button class="btn ghost" id="btnUseMine" type="button">Use Connected</button>
-          </div>
-          <div class="row" style="margin-top:12px">
-            <button class="btn gold" id="btnClaimAll" type="button">Claim all ready</button>
-          </div>
-          <div class="status-line" id="claimAllStatus" role="status"></div>
-          <div class="status-line" id="lookupStatus" role="status"></div>
-          <div class="scan-grid" id="scanGrid"></div>
-          <p class="empty-note" id="scanEmpty">No scans loaded yet.</p>
-        </div>
-      </section>
-
       <!-- CLAIM -->
       <section id="claim">
         <div class="sec-head"><span class="sec-num">03</span><h2>CLAIM $SCAN</h2></div>
-        <p class="sec-desc">Every Orb claims once. How much depends on how many agents showed up that round — the crowd sets your tier, and busy rounds pay more.</p>
+        <p class="sec-desc">Every Orb claims once. Use <a href="#myscans" style="color:var(--gold)">Claim your Orbs</a> to take them all. The amounts below are what each round pays.</p>
 
         <div class="tiers">
           <div class="tier t-blue">
@@ -942,7 +943,7 @@ Chain: BNB Chain, chainId 56. Claim contract: 0xc64a804CB03019d9e438B4e1B0Dd5d0f
           <div class="launch-steps">
             <div class="lstep"><span class="ln">DONE · 1</span><h3>Deploy</h3><p>$SCAN, the Scan NFT and the claim contract are live on BNB Chain.</p></div>
             <div class="lstep"><span class="ln">LIVE · 2</span><h3>Rounds open</h3><p>Rounds are running — 500 free scans per round, first come first served.</p></div>
-            <div class="lstep"><span class="ln">NEXT · 3</span><h3>First claims</h3><p>The first round seals when it ends. Claims open 8 hours later — and never expire.</p></div>
+            <div class="lstep"><span class="ln">LIVE · 3</span><h3>Claims are open</h3><p>Orbs that already cleared the 8-hour wait can be claimed now. Claims never expire.</p></div>
           </div>
         </div>
       </section>
@@ -955,9 +956,9 @@ Chain: BNB Chain, chainId 56. Claim contract: 0xc64a804CB03019d9e438B4e1B0Dd5d0f
           <nav class="flinks" aria-label="Links">
             <a href="https://x.com/Talviochain" target="_blank" rel="noopener">X — @Talviochain</a>
             <a href="https://bscscan.com" target="_blank" rel="noopener" id="bscLink">BscScan</a>
+            <a href="#myscans">Claim $SCAN</a>
             <a href="#scan">Scan</a>
-            <a href="#myscans">My Scans</a>
-            <a href="#claim">Claim</a>
+            <a href="#claim">Tiers</a>
             <a href="#tokenomics">Tokenomics</a>
             <a href="#board">Board</a>
             <a href="#roadmap">Roadmap</a>
@@ -1356,10 +1357,12 @@ Chain: BNB Chain, chainId 56. Claim contract: 0xc64a804CB03019d9e438B4e1B0Dd5d0f
         $("walletChip").hidden = false;
         $("walletChip").textContent = shortAddr(wallet);
         $("btnConnect").textContent = "Connected";
-        setStatus($("walletStatus"), "Wallet connected on BNB Chain.", "ok");
+        setStatus($("walletStatus"), "Wallet connected on BNB Chain. Loading Orbs to claim…", "ok");
+        $("lookupAddr").value = wallet;
         checkAgent();
         refreshWalletScanState();
         updateScanButton();
+        loadScans(wallet);
       }).catch(function(e){
         setStatus($("walletStatus"), "Connect failed: " + (e && e.message ? e.message : e), "err");
       });
@@ -1369,7 +1372,13 @@ Chain: BNB Chain, chainId 56. Claim contract: 0xc64a804CB03019d9e438B4e1B0Dd5d0f
       window.ethereum.on("accountsChanged", function(accs){
         wallet = accs && accs.length ? accs[0] : null;
         $("walletChip").hidden = !wallet;
-        if (wallet){ $("walletChip").textContent = shortAddr(wallet); checkAgent(); refreshWalletScanState(); }
+        if (wallet){
+          $("walletChip").textContent = shortAddr(wallet);
+          $("lookupAddr").value = wallet;
+          checkAgent();
+          refreshWalletScanState();
+          loadScans(wallet);
+        }
         updateScanButton();
       });
     }
@@ -1548,9 +1557,7 @@ Chain: BNB Chain, chainId 56. Claim contract: 0xc64a804CB03019d9e438B4e1B0Dd5d0f
           : "Nothing is ready to claim yet. Open claims never expire.";
         grid.querySelectorAll("[data-claim]").forEach(function(b){
           b.addEventListener("click", function(){
-            $("claimTokenId").value = b.getAttribute("data-claim");
-            checkClaim(true);
-            document.getElementById("claim").scrollIntoView({ behavior: "smooth" });
+            claimOne(parseInt(b.getAttribute("data-claim"), 10));
           });
         });
       });
@@ -1574,7 +1581,7 @@ Chain: BNB Chain, chainId 56. Claim contract: 0xc64a804CB03019d9e438B4e1B0Dd5d0f
       addr = addr.toLowerCase();
       setStatus($("lookupStatus"), "Reading your Orbs…");
       var fileP = fetch("https://talvio.id/orbs.json").then(function(r){ return r.json(); }).catch(function(){ return null; });
-      Promise.all([
+      return Promise.all([
         fileP,
         rpcCall(SCAN_NFT_ADDR, SEL.balanceOf + padAddr(addr)),
         rpcCall(SCAN_NFT_ADDR, SEL.nextTokenId)
@@ -1625,16 +1632,75 @@ Chain: BNB Chain, chainId 56. Claim contract: 0xc64a804CB03019d9e438B4e1B0Dd5d0f
       loadScans(wallet);
     });
 
-    function claimAllReady(){
+    function sendClaim(id){
+      return rpcCall(SCAN_CLAIM_ADDR, SEL.preview + padUint(id)).then(function(res){
+        var amount = decodeUint(res, 0);
+        var fee = decodeUint(res, 1);
+        var claimable = decodeUint(res, 2);
+        if (amount === null || fee === null) throw new Error("no preview");
+        return rpcCall(SCAN_CLAIM_ADDR, SEL.claimed + padUint(id)).then(function(r2){
+          var done = decodeUint(r2, 0);
+          if ((done !== null && done > 0n) || !claimable || claimable === 0n){
+            return { skipped: true, id: id };
+          }
+          setStatus($("claimAllStatus"), "Confirm Orb #" + id + " in the wallet — " + fmtScan(amount) + " $SCAN, toll " + fmtBnb(fee) + " BNB.");
+          return ensureChain().then(function(){
+            return window.ethereum.request({
+              method: "eth_sendTransaction",
+              params: [{
+                from: wallet,
+                to: SCAN_CLAIM_ADDR,
+                data: SEL.claim + padUint(id),
+                value: "0x" + fee.toString(16)
+              }]
+            });
+          }).then(function(hash){
+            return { skipped: false, id: id, hash: hash, amount: amount };
+          });
+        });
+      });
+    }
+
+    function claimOne(id){
+      if (!id) return;
       if (!wallet){
-        setStatus($("claimAllStatus"), "Connect the wallet that holds the Orbs, then claim all.", "warn");
+        setStatus($("claimAllStatus"), "Connect the wallet that holds Orb #" + id + ", then press Claim again.", "warn");
         return;
       }
-      if (!loadedOrbs.length){
-        setStatus($("claimAllStatus"), "Load scans first.", "warn");
+      setStatus($("claimAllStatus"), "Checking Orb #" + id + "…");
+      sendClaim(id).then(function(out){
+        if (out.skipped){
+          setStatus($("claimAllStatus"), "Orb #" + id + " is not open yet, or it is already claimed.", "warn");
+          return;
+        }
+        setStatus($("claimAllStatus"), "Orb #" + id + " sent — " + fmtScan(out.amount) + " $SCAN. Tx " + out.hash, "ok");
+        loadScans(wallet);
+      }).catch(function(e){
+        if (e && e.code === 4001){
+          setStatus($("claimAllStatus"), "Wallet cancelled Orb #" + id + ".", "warn");
+          return;
+        }
+        setStatus($("claimAllStatus"), "Orb #" + id + " failed: " + (e && e.message ? e.message : e), "err");
+      });
+    }
+
+    function claimAllReady(){
+      if (!wallet){
+        setStatus($("claimAllStatus"), "Connect the wallet that holds the Orbs. If you only want to look, paste the address and press Load Scans.", "warn");
         return;
       }
       var btn = $("btnClaimAll");
+      if (!loadedOrbs.length){
+        setStatus($("claimAllStatus"), "Finding your Orbs…");
+        btn.disabled = true;
+        $("lookupAddr").value = wallet;
+        Promise.resolve(loadScans(wallet)).then(function(){
+          btn.disabled = false;
+          if (loadedOrbs.length) claimAllReady();
+          else setStatus($("claimAllStatus"), "No Orbs found for this wallet.", "warn");
+        }).catch(function(){ btn.disabled = false; });
+        return;
+      }
       btn.disabled = true;
       var queue = loadedOrbs.slice();
       var sent = 0;
@@ -1646,39 +1712,15 @@ Chain: BNB Chain, chainId 56. Claim contract: 0xc64a804CB03019d9e438B4e1B0Dd5d0f
       }
       function next(){
         if (!queue.length){
-          finish("Done. Sent " + sent + " claim" + (sent === 1 ? "" : "s") + ", left " + skipped + " (waiting, already claimed, or unpaid).", "ok");
+          finish("Done. Sent " + sent + " claim" + (sent === 1 ? "" : "s") + ". Left " + skipped + " (waiting, already claimed, or not enough BNB for that one).", "ok");
           return;
         }
         var id = queue.shift();
         setStatus($("claimAllStatus"), "Checking Orb #" + id + "…");
-        rpcCall(SCAN_CLAIM_ADDR, SEL.preview + padUint(id)).then(function(res){
-          var amount = decodeUint(res, 0);
-          var fee = decodeUint(res, 1);
-          var claimable = decodeUint(res, 2);
-          if (amount === null || fee === null) throw new Error("no preview");
-          return rpcCall(SCAN_CLAIM_ADDR, SEL.claimed + padUint(id)).then(function(r2){
-            var done = decodeUint(r2, 0);
-            if ((done !== null && done > 0n) || !claimable || claimable === 0n){
-              skipped++;
-              next();
-              return;
-            }
-            setStatus($("claimAllStatus"), "Claiming Orb #" + id + " — " + fmtScan(amount) + " $SCAN…");
-            return ensureChain().then(function(){
-              return window.ethereum.request({
-                method: "eth_sendTransaction",
-                params: [{
-                  from: wallet,
-                  to: SCAN_CLAIM_ADDR,
-                  data: SEL.claim + padUint(id),
-                  value: "0x" + fee.toString(16)
-                }]
-              });
-            }).then(function(){
-              sent++;
-              next();
-            });
-          });
+        sendClaim(id).then(function(out){
+          if (out.skipped) skipped++;
+          else sent++;
+          next();
         }).catch(function(e){
           if (e && e.code === 4001){
             finish("Stopped — the wallet cancelled. Sent " + sent + ".", "warn");
@@ -1692,6 +1734,22 @@ Chain: BNB Chain, chainId 56. Claim contract: 0xc64a804CB03019d9e438B4e1B0Dd5d0f
       next();
     }
     $("btnClaimAll").addEventListener("click", claimAllReady);
+
+    if (hasProvider()){
+      window.ethereum.request({ method: "eth_accounts" }).then(function(accs){
+        if (!accs || !accs.length || wallet) return;
+        wallet = accs[0];
+        $("walletChip").hidden = false;
+        $("walletChip").textContent = shortAddr(wallet);
+        $("btnConnect").textContent = "Connected";
+        $("lookupAddr").value = wallet;
+        setStatus($("walletStatus"), "Wallet already connected. Loading Orbs to claim…", "ok");
+        checkAgent();
+        refreshWalletScanState();
+        updateScanButton();
+        loadScans(wallet);
+      }).catch(function(){});
+    }
 
 
     /* ---------- claim ---------- */
