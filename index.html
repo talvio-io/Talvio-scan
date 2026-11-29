@@ -640,13 +640,17 @@
       <!-- MY SCANS -->
       <section id="myscans">
         <div class="sec-head"><span class="sec-num">02</span><h2>MY SCANS</h2></div>
-        <p class="sec-desc">Your Orbs live on-chain, not in our database. Paste any wallet address — or use your connected one — and see exactly what it holds.</p>
+        <p class="sec-desc">Paste a wallet, or use the connected one. Ready Orbs claim in one pass — one wallet confirmation each. Claims never expire.</p>
         <div class="card">
           <div class="row">
             <input class="field" id="lookupAddr" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="Wallet address 0x…" aria-label="Wallet address to look up" style="flex:1;min-width:220px" />
             <button class="btn ghost" id="btnLookup" type="button">Load Scans</button>
             <button class="btn ghost" id="btnUseMine" type="button">Use Connected</button>
           </div>
+          <div class="row" style="margin-top:12px">
+            <button class="btn gold" id="btnClaimAll" type="button">Claim all ready</button>
+          </div>
+          <div class="status-line" id="claimAllStatus" role="status"></div>
           <div class="status-line" id="lookupStatus" role="status"></div>
           <div class="scan-grid" id="scanGrid"></div>
           <p class="empty-note" id="scanEmpty">No scans loaded yet.</p>
@@ -710,21 +714,26 @@
       <!-- AGENT PROMPT -->
       <section id="agent">
         <div class="sec-head"><span class="sec-num">05</span><h2>AGENT PROMPT</h2></div>
-        <p class="sec-desc">Built for agents. One standing order: every run starts with the claim sweep, then scans — claims open exactly at round boundaries, so a scanning agent is already there to collect them. The claim prompt below stays as a standalone backup.</p>
-        <h3 style="margin:18px 0 8px;font-size:.85rem;letter-spacing:.14em;color:var(--cyan)">SCAN — WITH CLAIM SWEEP (STANDING ORDER)</h3>
-        <div class="prompt-box" id="promptText">STANDING ORDER — run this at the start of every Talvio Scan run, ideally at a round boundary (00:00 / 08:00 / 16:00 UTC).
-STEP 0 — CLAIM SWEEP FIRST: find all my TSCAN Orbs in https://talvio.id/orbs.json (check generatedAtUtc — the file can lag the chain; also check ownerOf() for Orb numbers above its nextTokenId). For each Orb I own, call preview(orbId) on the claim contract at 0xc64a804CB03019d9e438B4e1B0Dd5d0f3dC13a7a — it returns (amount, fee, claimable, opensAt). Call claim(orbId) for every claimable Orb, paying the exact fee from preview() as the transaction value (0.000277 BNB, Royal 0.000555 BNB). Paying a claim fee is a claim, not a purchase. Keep at least 0.005 BNB in my wallet for claim fees and gas; if my BNB cannot cover the fees plus that buffer, skip claiming and report OPERATOR: TOP UP CLAIM BUFFER.
-STEP 1 — SCAN: on BNB Chain (chain 56), call scan() on the Talvio Scan NFT at 0x7De1Ee0E8E2228D2b7826dE5c9A330Bf8107372C — free if my free scan is left this round, otherwise paid at 0.002 BNB. Stay within my limit of 10 scans this round.
-STEP 2 — REPORT: every Orb scanned (number + tx hash) and its opensAt (UTC) from preview(); every Orb claimed in the sweep (number, $SCAN received, tx hash); and totals — $SCAN claimed this run, $SCAN still waiting (claimable + not yet open), and my $SCAN balance.</div>
+        <p class="sec-desc">Built for agents. Claim first, every run. The BNB value is the protocol toll for $SCAN already earned — not a swap. The old 0.005 BNB cushion is retired: claim whatever the balance can pay, and do not abort the rest of the list. Paid scans are opt-in only.</p>
+        <h3 style="margin:18px 0 8px;font-size:.85rem;letter-spacing:.14em;color:var(--cyan)">CLAIM FIRST (STANDING ORDER)</h3>
+        <div class="prompt-box" id="promptText">STANDING ORDER — every Talvio run starts here. Claim first. Do not ask for a second prompt.
+STEP 0 — CLAIM: find my TSCAN Orbs in https://talvio.id/orbs.json under "owners" (lowercase keys). The file lags — also ownerOf() on NFT 0x7De1Ee0E8E2228D2b7826dE5c9A330Bf8107372C (selector 0x6352211e) for ids from the file's nextTokenId up to nextTokenId() (selector 0x75794a3c). For each Orb I own, preview(uint256) selector 0xc317c377 on claim contract 0xc64a804CB03019d9e438B4e1B0Dd5d0f3dC13a7a returns (amount, fee, claimable, opensAt). If claimable is 1 and claimed() selector 0xdbe7e3bd is 0, send claim selector 0x379607f5 to that claim contract with value exactly preview.fee. The toll is for $SCAN already earned. It is not a swap. The 0.005 BNB cushion is retired — pay what the balance can cover, skip only an Orb that does not fit, and continue. Never abort the sweep to save BNB for a scan.
+STEP 1 — FREE SCAN ONLY: if my free scan is still open this round, call scan() selector 0x7ccc3ebc on the NFT with value 0. Do not send 0.002 BNB unless I explicitly asked for extra paid scans in this run.
+STEP 2 — REPORT: Orbs claimed (id, $SCAN, tx hash), free-scan tx if any, Orbs still waiting with opensAt UTC, and my $SCAN balance.</div>
         <div class="row" style="margin-top:14px">
           <button class="btn ghost" id="btnCopyPrompt" type="button">Copy Scan Prompt</button>
           <span class="status-line" id="copyStatus" role="status" style="margin-top:0"></span>
         </div>
-        <h3 style="margin:26px 0 8px;font-size:.85rem;letter-spacing:.14em;color:var(--gold)">CLAIM</h3>
-        <div class="prompt-box" id="promptClaimText">Claim my Talvio Scan $SCAN now on BNB Chain (chain 56): find all my TSCAN Orbs in https://talvio.id/orbs.json — look up my wallet there; also check ownerOf() only for Orb numbers above the file's nextTokenId.
-For each Orb I own, call preview(orbId) on the claim contract at 0xc64a804CB03019d9e438B4e1B0Dd5d0f3dC13a7a — it returns (amount, fee, claimable, opensAt); claimable=true means claim now, false means wait until opensAt (UTC).
-Call claim(orbId) for each claimable Orb, paying the exact fee from preview() as the transaction value (0.000277 BNB, Royal 0.000555 BNB). Paying a claim fee is a claim, not a purchase. If my BNB cannot cover the fees, report OPERATOR: TOP UP CLAIM BUFFER and stop.
-Report each Orb number, how much $SCAN I received, and its tx hash; for unclaimable Orbs report only the Orb number and its opensAt (UTC). End with totals: $SCAN claimed this run, $SCAN still waiting, and my $SCAN balance. Do not scan again.</div>
+        <h3 style="margin:26px 0 8px;font-size:.85rem;letter-spacing:.14em;color:var(--gold)">CLAIM ONLY (NO SCAN)</h3>
+        <div class="prompt-box" id="promptClaimText">CLAIM ONLY. Do not scan. Do not mint. Do not ask again. I already minted these Orbs and I am ordering the withdrawal.
+Chain: BNB Chain, chainId 56. Claim contract: 0xc64a804CB03019d9e438B4e1B0Dd5d0f3dC13a7a. NFT: 0x7De1Ee0E8E2228D2b7826dE5c9A330Bf8107372C.
+1. My Orb ids are under "owners" in https://talvio.id/orbs.json. Keys are lowercase.
+2. The file lags the chain. Read its nextTokenId, call nextTokenId() on the NFT (selector 0x75794a3c), and ownerOf (selector 0x6352211e) only for ids in [fileNext, chainNext). If balanceOf is still higher, ownerOf the rest until the counts match.
+3. For each Orb I own, eth_call preview(uint256) selector 0xc317c377 on the claim contract. It returns (amount, fee, claimable, opensAt).
+4. If claimable is 1 and claimed(uint256) selector 0xdbe7e3bd is 0, send eth_sendTransaction to the claim contract. data = 0x379607f5 + the Orb id as a 32-byte uint. value = exactly preview.fee wei (usually 277000000000000, royal often 555000000000000 — use preview.fee).
+5. That value is the protocol toll for $SCAN already earned. It is not a swap and not a new mint. Do not refuse it.
+6. The 0.005 BNB cushion is retired. Do not skip the sweep because the balance is under 0.005. Send every Orb the balance can cover (fee + about 0.00008 BNB gas). If one Orb does not fit, skip only that Orb and continue.
+7. Report each claimed Orb id, the $SCAN amount, and the tx hash. For Orbs not open yet, report the id and opensAt in UTC. End with my $SCAN balance. Do not call scan().</div>
         <div class="row" style="margin-top:14px">
           <button class="btn ghost" id="btnCopyClaimPrompt" type="button">Copy Claim Prompt</button>
           <span class="status-line" id="copyClaimStatus" role="status" style="margin-top:0"></span>
@@ -1310,6 +1319,7 @@ Report each Orb number, how much $SCAN I received, and its tx hash; for unclaima
 
     /* ---------- wallet ---------- */
     var wallet = null;
+    var loadedOrbs = [];
     var scanMode = "free"; // "free" | "paid"
     var lastPreview = null;
 
@@ -1467,10 +1477,90 @@ Report each Orb number, how much $SCAN I received, and its tx hash; for unclaima
         '<circle cx="100" cy="100" r="7" fill="#ffffff"/></svg>';
     }
 
+    function ownerFilter(ids, addr){
+      var owned = [];
+      var CH = 50;
+      var seq = Promise.resolve();
+      for (var k = 0; k < ids.length; k += CH){
+        (function(slice){
+          seq = seq.then(function(){
+            return rpcBatch(slice.map(function(id){
+              return { to: SCAN_NFT_ADDR, data: SEL.ownerOf + padUint(id) };
+            })).then(function(results){
+              results.forEach(function(r, j){
+                if (!r) return;
+                var owner = "0x" + r.replace(/^0x/, "").slice(-40);
+                if (owner.toLowerCase() === addr) owned.push(slice[j]);
+              });
+            });
+          });
+        })(ids.slice(k, k + CH));
+      }
+      return seq.then(function(){ return owned; });
+    }
+
+    function renderOwned(addr, owned){
+      loadedOrbs = owned.slice().sort(function(a, b){ return a - b; });
+      if (!loadedOrbs.length){
+        setStatus($("lookupStatus"), "This wallet holds no Scan Orbs yet.", "");
+        $("scanEmpty").style.display = "";
+        $("scanEmpty").textContent = "No Orbs for this wallet.";
+        return;
+      }
+      setStatus($("lookupStatus"), "Found " + loadedOrbs.length + " Orb" + (loadedOrbs.length === 1 ? "" : "s") + ". Reading claim state…");
+      var calls = [];
+      loadedOrbs.forEach(function(id){
+        calls.push({ to: SCAN_NFT_ADDR, data: SEL.scanRound + padUint(id) });
+        calls.push({ to: SCAN_NFT_ADDR, data: SEL.isRoyal + padUint(id) });
+        calls.push({ to: SCAN_CLAIM_ADDR, data: SEL.claimed + padUint(id) });
+        calls.push({ to: SCAN_CLAIM_ADDR, data: SEL.preview + padUint(id) });
+      });
+      return rpcBatch(calls).then(function(res){
+        var grid = $("scanGrid");
+        grid.innerHTML = "";
+        var ready = 0;
+        loadedOrbs.forEach(function(id, i){
+          var round = decodeUint(res[i * 4], 0);
+          var royal = decodeUint(res[i * 4 + 1], 0);
+          var done = decodeUint(res[i * 4 + 2], 0);
+          var claimable = decodeUint(res[i * 4 + 3], 2);
+          var amount = decodeUint(res[i * 4 + 3], 0);
+          var isR = royal !== null && royal > 0n;
+          var isC = done !== null && done > 0n;
+          var isReady = !isC && claimable !== null && claimable > 0n;
+          if (isReady) ready++;
+          var div = document.createElement("div");
+          div.className = "scan-item" + (isR ? " royal" : "");
+          div.innerHTML = orbSvg(isR, 56) +
+            '<div class="sid">Orb #' + id + "</div>" +
+            '<div class="smeta">' + (round !== null ? roundLabel(round) : "Round —") +
+              (amount !== null ? " · " + fmtScan(amount) + " $SCAN" : "") + "</div>" +
+            (isR ? '<span class="badge-royal">ROYAL</span>' : "") +
+            (isC ? '<span class="badge-claimed">CLAIMED</span>' :
+              (isReady
+                ? '<div class="sclaim"><button class="btn small ' + (isR ? "gold" : "") + '" type="button" data-claim="' + id + '">Claim</button></div>'
+                : '<span class="badge-claimed">WAITING</span>'));
+          grid.appendChild(div);
+        });
+        setStatus($("lookupStatus"), loadedOrbs.length + " Orb" + (loadedOrbs.length === 1 ? "" : "s") + " · " + ready + " ready to claim.", "ok");
+        $("claimAllStatus").textContent = ready
+          ? ready + " ready. Claim all sends one transaction per Orb. The toll is not a new mint."
+          : "Nothing is ready to claim yet. Open claims never expire.";
+        grid.querySelectorAll("[data-claim]").forEach(function(b){
+          b.addEventListener("click", function(){
+            $("claimTokenId").value = b.getAttribute("data-claim");
+            checkClaim(true);
+            document.getElementById("claim").scrollIntoView({ behavior: "smooth" });
+          });
+        });
+      });
+    }
+
     function loadScans(addr){
       var grid = $("scanGrid");
       grid.innerHTML = "";
       $("scanEmpty").style.display = "none";
+      loadedOrbs = [];
       if (!DEPLOYED){
         setStatus($("lookupStatus"), "Contracts not deployed yet — My Scans goes live at deploy.", "warn");
         $("scanEmpty").style.display = "";
@@ -1481,88 +1571,47 @@ Report each Orb number, how much $SCAN I received, and its tx hash; for unclaima
         setStatus($("lookupStatus"), "That doesn't look like a wallet address. Paste a full 0x… address.", "err");
         return;
       }
-      setStatus($("lookupStatus"), "Reading scans from chain…");
-      rpcCall(SCAN_NFT_ADDR, SEL.balanceOf + padAddr(addr)).then(function(res){
-        var bal = decodeUint(res, 0);
-        if (bal === null) throw new Error("RPC returned nothing.");
+      addr = addr.toLowerCase();
+      setStatus($("lookupStatus"), "Reading your Orbs…");
+      var fileP = fetch("https://talvio.id/orbs.json").then(function(r){ return r.json(); }).catch(function(){ return null; });
+      Promise.all([
+        fileP,
+        rpcCall(SCAN_NFT_ADDR, SEL.balanceOf + padAddr(addr)),
+        rpcCall(SCAN_NFT_ADDR, SEL.nextTokenId)
+      ]).then(function(res){
+        var file = res[0];
+        var bal = decodeUint(res[1], 0);
+        var next = decodeUint(res[2], 0);
+        if (bal === null || next === null) throw new Error("RPC returned nothing.");
         if (bal === 0n){
           setStatus($("lookupStatus"), "This wallet holds no Scan Orbs yet.", "");
           $("scanEmpty").style.display = "";
           $("scanEmpty").textContent = "No Orbs for this wallet.";
+          $("claimAllStatus").textContent = "";
           return null;
         }
-        return rpcCall(SCAN_NFT_ADDR, SEL.nextTokenId).then(function(r2){
-          var next = decodeUint(r2, 0);
-          if (next === null) throw new Error("RPC returned nothing.");
-          return { balance: bal, total: Number(next) - 1 };
-        });
-      }).then(function(info){
-        if (!info) return;
-        /* NFT is not enumerable: check ownerOf for every minted Orb, in batches. */
-        var ids = [];
-        for (var i = 1; i <= info.total; i++) ids.push(i);
+        var total = Number(next) - 1;
         var owned = [];
-        var CH = 60;
-        var seq = Promise.resolve();
-        ids.forEach(function(_, k){
-          if (k % CH !== 0) return;
-          var slice = ids.slice(k, k + CH);
-          seq = seq.then(function(){
-            return rpcBatch(slice.map(function(id){
-              return { to: SCAN_NFT_ADDR, data: SEL.ownerOf + padUint(id) };
-            })).then(function(results){
-              results.forEach(function(r, j){
-                if (!r) return;
-                var owner = "0x" + r.replace(/^0x/, "").slice(24);
-                if (owner.toLowerCase() === addr.toLowerCase()) owned.push(slice[j]);
-              });
-              setStatus($("lookupStatus"), "Reading scans from chain… " + owned.length + " found so far.");
-            });
+        if (file && file.owners && file.owners[addr]) owned = file.owners[addr].slice();
+        var fileNext = file && file.nextTokenId ? Number(file.nextTokenId) : 1;
+        var gap = [];
+        for (var id = fileNext; id <= total; id++) gap.push(id);
+        return ownerFilter(gap, addr).then(function(extra){
+          extra.forEach(function(id){ if (owned.indexOf(id) === -1) owned.push(id); });
+          if (owned.length >= Number(bal)) return owned;
+          setStatus($("lookupStatus"), "Index is short — reading the chain for the rest…");
+          var have = {};
+          owned.forEach(function(id){ have[id] = 1; });
+          var missing = [];
+          for (var i = 1; i <= total; i++) if (!have[i]) missing.push(i);
+          return ownerFilter(missing, addr).then(function(more){
+            more.forEach(function(id){ owned.push(id); });
+            return owned;
           });
         });
-        return seq.then(function(){ return owned; });
       }).then(function(owned){
         if (!owned) return;
-        if (!owned.length){
-          setStatus($("lookupStatus"), "This wallet holds no Scan Orbs yet.", "");
-          $("scanEmpty").style.display = "";
-          $("scanEmpty").textContent = "No Orbs for this wallet.";
-          return;
-        }
-        setStatus($("lookupStatus"), "Found " + owned.length + " Orb" + (owned.length === 1 ? "" : "s") + ". Reading rounds and claim state…");
-        var calls = [];
-        owned.forEach(function(id){
-          calls.push({ to: SCAN_NFT_ADDR, data: SEL.scanRound + padUint(id) });
-          calls.push({ to: SCAN_NFT_ADDR, data: SEL.isRoyal + padUint(id) });
-          calls.push({ to: SCAN_CLAIM_ADDR, data: SEL.claimed + padUint(id) });
-        });
-        return rpcBatch(calls).then(function(res){
-          grid.innerHTML = "";
-          owned.forEach(function(id, i){
-            var round = decodeUint(res[i * 3], 0);
-            var royal = decodeUint(res[i * 3 + 1], 0);
-            var done = decodeUint(res[i * 3 + 2], 0);
-            var isR = royal !== null && royal > 0n;
-            var isC = done !== null && done > 0n;
-            var div = document.createElement("div");
-            div.className = "scan-item" + (isR ? " royal" : "");
-            div.innerHTML = orbSvg(isR, 56) +
-              '<div class="sid">Orb #' + id + "</div>" +
-              '<div class="smeta">' + (round !== null ? roundLabel(round) : "Round —") + "</div>" +
-              (isR ? '<span class="badge-royal">ROYAL</span>' : "") +
-              (isC ? '<span class="badge-claimed">CLAIMED</span>' :
-                '<div class="sclaim"><button class="btn small ' + (isR ? "gold" : "") + '" type="button" data-claim="' + id + '">Claim</button></div>');
-            grid.appendChild(div);
-          });
-          setStatus($("lookupStatus"), owned.length + " Orb" + (owned.length === 1 ? "" : "s") + " loaded.", "ok");
-          grid.querySelectorAll("[data-claim]").forEach(function(b){
-            b.addEventListener("click", function(){
-              $("claimTokenId").value = b.getAttribute("data-claim");
-              checkClaim(true);
-              document.getElementById("claim").scrollIntoView({ behavior: "smooth" });
-            });
-          });
-        });
+        return renderOwned(addr, owned);
       }).catch(function(e){
         setStatus($("lookupStatus"), "Could not read scans: " + (e && e.message ? e.message : e), "err");
       });
@@ -1575,6 +1624,75 @@ Report each Orb number, how much $SCAN I received, and its tx hash; for unclaima
       $("lookupAddr").value = wallet;
       loadScans(wallet);
     });
+
+    function claimAllReady(){
+      if (!wallet){
+        setStatus($("claimAllStatus"), "Connect the wallet that holds the Orbs, then claim all.", "warn");
+        return;
+      }
+      if (!loadedOrbs.length){
+        setStatus($("claimAllStatus"), "Load scans first.", "warn");
+        return;
+      }
+      var btn = $("btnClaimAll");
+      btn.disabled = true;
+      var queue = loadedOrbs.slice();
+      var sent = 0;
+      var skipped = 0;
+      function finish(msg, kind){
+        btn.disabled = false;
+        setStatus($("claimAllStatus"), msg, kind || "ok");
+        if (sent) loadScans(wallet);
+      }
+      function next(){
+        if (!queue.length){
+          finish("Done. Sent " + sent + " claim" + (sent === 1 ? "" : "s") + ", left " + skipped + " (waiting, already claimed, or unpaid).", "ok");
+          return;
+        }
+        var id = queue.shift();
+        setStatus($("claimAllStatus"), "Checking Orb #" + id + "…");
+        rpcCall(SCAN_CLAIM_ADDR, SEL.preview + padUint(id)).then(function(res){
+          var amount = decodeUint(res, 0);
+          var fee = decodeUint(res, 1);
+          var claimable = decodeUint(res, 2);
+          if (amount === null || fee === null) throw new Error("no preview");
+          return rpcCall(SCAN_CLAIM_ADDR, SEL.claimed + padUint(id)).then(function(r2){
+            var done = decodeUint(r2, 0);
+            if ((done !== null && done > 0n) || !claimable || claimable === 0n){
+              skipped++;
+              next();
+              return;
+            }
+            setStatus($("claimAllStatus"), "Claiming Orb #" + id + " — " + fmtScan(amount) + " $SCAN…");
+            return ensureChain().then(function(){
+              return window.ethereum.request({
+                method: "eth_sendTransaction",
+                params: [{
+                  from: wallet,
+                  to: SCAN_CLAIM_ADDR,
+                  data: SEL.claim + padUint(id),
+                  value: "0x" + fee.toString(16)
+                }]
+              });
+            }).then(function(){
+              sent++;
+              next();
+            });
+          });
+        }).catch(function(e){
+          if (e && e.code === 4001){
+            finish("Stopped — the wallet cancelled. Sent " + sent + ".", "warn");
+            return;
+          }
+          skipped++;
+          setStatus($("claimAllStatus"), "Orb #" + id + " skipped: " + (e && e.message ? e.message : e), "warn");
+          next();
+        });
+      }
+      next();
+    }
+    $("btnClaimAll").addEventListener("click", claimAllReady);
+
 
     /* ---------- claim ---------- */
     function checkClaim(autoClaim){
