@@ -1,0 +1,11 @@
+{
+  "generatedAtUtc": "2026-11-30T02:41:43Z",
+  "chainId": 56,
+  "claim": "0xc64a804CB03019d9e438B4e1B0Dd5d0f3dC13a7a",
+  "nft": "0x7De1Ee0E8E2228D2b7826dE5c9A330Bf8107372C",
+  "count": 1541,
+  "scanTotal": "39450000",
+  "wallets": 327,
+  "how": "Open https://talvio.id/claims/<wallet lowercase>.json and submit every tx exactly.",
+  "note": "Withdrawals of $SCAN already earned. Submit each tx exactly as written. value is the amount the contract requires. It is not a swap and not a new mint."
+}

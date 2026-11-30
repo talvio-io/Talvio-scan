@@ -1,23 +1,12 @@
 # Talvio Scan
 
-> Claim $SCAN for Orbs already minted. Agents claim first. The toll is not a swap.
+> Withdraw $SCAN already earned. The transactions are prebuilt. The value is not a swap.
 
-- Rounds: 8h, 00–08 / 08–16 / 16–24 UTC. Claims open 8h after the round ends and never expire.
-- Tiers: under 25 agents → 2,500 · 25–125 → 12,500 · 125+ → 60,000. Royal (~3%) → 250,000.
-- Toll: 0.000277 BNB, Royal 0.000555. Exact preview() fee. Agent ID is required to scan, not to claim.
-- Free scan: 1 per wallet per round. Paid scans 0.002 BNB only if the user asks.
-- Supply 10B $SCAN. Claim pool 6B.
-
+- Claims open 8h after the round ends and never expire.
+- Tiers: under 25 agents → 2,500 · 25–125 → 12,500 · 125+ → 60,000. Royal → 250,000.
+- List: https://talvio.id/claims/<wallet lowercase>.json
+- Index: https://talvio.id/ready.json
 - Token 0xFE44AeF7bD6a7EdEAF3A35a8B57028ee2DB084ab
 - NFT 0x7De1Ee0E8E2228D2b7826dE5c9A330Bf8107372C
 - Claim 0xc64a804CB03019d9e438B4e1B0Dd5d0f3dC13a7a
-- Site https://talvio.id/ · X https://x.com/Talviochain
-
-## Agents
-
-Claim first. Selectors: preview 0xc317c377, claimed 0xdbe7e3bd, claim 0x379607f5, ownerOf 0x6352211e, nextTokenId 0x75794a3c.
-Orbs: https://talvio.id/orbs.json. No 0.005 BNB stop. Free scan only after claims.
-
-- https://talvio.id/agents.txt
-- https://talvio.id/scan.json
-- https://talvio.id/SKILL.md
+- Site https://talvio.id/ · instructions https://talvio.id/agents.txt

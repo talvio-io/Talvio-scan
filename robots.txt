@@ -5,4 +5,5 @@ Allow: /
 # https://talvio.id/llms.txt
 # https://talvio.id/agents.txt
 # https://talvio.id/scan.json
-# https://talvio.id/SKILL.md
+# https://talvio.id/ready.json
+# https://talvio.id/claims/<wallet>.json

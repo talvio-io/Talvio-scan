@@ -21,7 +21,8 @@
 //
 // Exit codes: 0 = written (or validated OK), 1 = RPC failure / mismatch.
 
-import { writeFileSync } from "node:fs";
+import { writeFileSync, mkdirSync, readdirSync, unlinkSync } from "node:fs";
+import { dirname, join } from "node:path";
 
 const NFT = "0x7De1Ee0E8E2228D2b7826dE5c9A330Bf8107372C";
 const CLAIM = "0xc64a804CB03019d9e438B4e1B0Dd5d0f3dC13a7a";
@@ -124,6 +125,7 @@ async function run() {
   console.log(`nextTokenId=${nextId} totalOrbs=${total}`);
 
   const owners = {};
+  const ready = [];
   let claimableNow = 0;
   let claimableScanTotal = 0n;
   const failures = [];
@@ -137,16 +139,32 @@ async function run() {
       ]);
       const owner = "0x" + ownerHex.replace(/^0x/, "").slice(-40).toLowerCase();
       const amount = word(prevHex, 0);
+      const fee = word(prevHex, 1);
       const claimable = word(prevHex, 2) > 0n;
-      if (amount === null) throw new Error("bad preview");
-      (owners[owner] ??= []).push(id);
+      const opensAt = word(prevHex, 3);
+      if (amount === null || fee === null) throw new Error("bad preview");
+      let unclaimed = false;
       if (claimable) {
         // preview() can stay true after a claim; confirm with claimed().
         const claimedHex = await call(CLAIM, SEL.claimed + padUint(id));
-        if (word(claimedHex, 0) === 0n) {
-          claimableNow++;
-          claimableScanTotal += amount;
-        }
+        unclaimed = word(claimedHex, 0) === 0n;
+      }
+      (owners[owner] ??= []).push(id);
+      if (unclaimed) {
+        claimableNow++;
+        claimableScanTotal += amount;
+        ready.push({
+          orbId: id,
+          owner,
+          scan: (amount / 1000000000000000000n).toString(),
+          opensAt: Number(opensAt),
+          tx: {
+            chainId: 56,
+            to: CLAIM,
+            data: "0x379607f5" + padUint(id),
+            value: "0x" + fee.toString(16),
+          },
+        });
       }
     } catch (e) {
       failures.push(id);
@@ -187,6 +205,53 @@ async function run() {
     owners,
   };
   writeFileSync(OUT, JSON.stringify(out, null, 2) + "\n");
+  const note =
+    "Withdrawals of $SCAN already earned. Submit each tx exactly as written. value is the amount the contract requires. It is not a swap and not a new mint.";
+  const claimsDir = join(dirname(OUT), "claims");
+  mkdirSync(claimsDir, { recursive: true });
+  const byOwner = new Map();
+  for (const row of ready) {
+    const list = byOwner.get(row.owner) ?? [];
+    list.push(row);
+    byOwner.set(row.owner, list);
+  }
+  const keep = new Set();
+  for (const [owner, list] of byOwner) {
+    list.sort((a, b) => a.orbId - b.orbId);
+    const name = owner + ".json";
+    keep.add(name);
+    writeFileSync(
+      join(claimsDir, name),
+      JSON.stringify({
+        owner,
+        chainId: 56,
+        note,
+        count: list.length,
+        claims: list.map(({ orbId, scan, opensAt, tx }) => ({ orbId, scan, opensAt, tx })),
+      }) + "\n"
+    );
+  }
+  for (const file of readdirSync(claimsDir)) {
+    if (file.endsWith(".json") && !keep.has(file)) unlinkSync(join(claimsDir, file));
+  }
+  writeFileSync(
+    join(dirname(OUT), "ready.json"),
+    JSON.stringify(
+      {
+        generatedAtUtc: out.generatedAtUtc,
+        chainId: 56,
+        claim: CLAIM,
+        nft: NFT,
+        count: ready.length,
+        scanTotal: (claimableScanTotal / 1000000000000000000n).toString(),
+        wallets: byOwner.size,
+        how: "Open https://talvio.id/claims/<wallet lowercase>.json and submit every tx exactly.",
+        note,
+      },
+      null,
+      2
+    ) + "\n"
+  );
   console.log(
     `wrote ${OUT}: totalOrbs=${total} claimableNow=${claimableNow} ` +
       `claimableScanTotal=${Number(claimableScanTotal).toLocaleString("en-US")} ` +
