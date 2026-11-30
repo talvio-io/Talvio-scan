@@ -624,6 +624,19 @@
       .open-strip div{border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:rgba(8,9,14,.55)}
       .open-strip b{display:block;font-family:"Syne",sans-serif;font-weight:750;font-size:clamp(1.35rem,3vw,1.9rem);letter-spacing:-.045em;color:var(--gold);line-height:1.05}
       .open-strip span{display:block;margin-top:6px;color:var(--faint);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+      .claim-board{margin-top:22px}
+      .claim-board h3{margin:0 0 4px;font-size:1.05rem;letter-spacing:-.02em}
+      .claim-board p{margin:0 0 12px;color:var(--faint);font-size:.9rem}
+      .wait-row{
+        width:100%;display:grid;grid-template-columns:28px 1fr auto auto;gap:12px;align-items:center;
+        text-align:left;background:transparent;color:var(--ink);
+        border:0;border-top:1px solid var(--line-soft);border-radius:0;
+        padding:12px 4px;min-height:48px;cursor:pointer;
+        font-family:"JetBrains Mono",monospace;font-size:.86rem;
+      }
+      .wait-row:hover{color:var(--gold)}
+      .wait-row .wr-n{color:var(--faint)}
+      .wait-row b{color:var(--gold);font-weight:700}
       @media (max-width:860px){
         .open-strip{grid-template-columns:1fr}
       }
@@ -756,6 +769,11 @@
           <div class="status-line" id="lookupStatus" role="status"></div>
           <div class="scan-grid" id="scanGrid"></div>
           <p class="empty-note" id="scanEmpty">No scans loaded yet.</p>
+        </div>
+        <div class="claim-board" id="claimBoard" hidden>
+          <h3>These wallets have not claimed</h3>
+          <p>Click one to load it. Only that wallet can sign.</p>
+          <div id="claimBoardList"></div>
         </div>
       </section>
 
@@ -2007,6 +2025,22 @@ Report orbId, scan, and the tx hash.</div>
       if (!d) return;
       if (d.scanTotal != null) $("openScan").textContent = fmtNum(BigInt(d.scanTotal));
       if (d.count != null) $("openCount").textContent = fmtNum(d.count);
+      var list = $("claimBoardList");
+      var board = $("claimBoard");
+      if (!list || !board || !d.top || !d.top.length) return;
+      var rows = d.top.filter(function(row){ return /^0x[a-fA-F0-9]{40}$/.test(row.owner || ""); });
+      if (!rows.length) return;
+      board.hidden = false;
+      list.innerHTML = rows.map(function(row, i){
+        return '<button type="button" class="wait-row" data-owner="' + row.owner + '"><span class="wr-n">' + (i + 1) + '</span><span>' + shortAddr(row.owner) + '</span><span>' + row.count + ' Orbs</span><b>' + fmtNum(BigInt(row.scan)) + '</b></button>';
+      }).join("");
+      list.querySelectorAll(".wait-row").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var addr = btn.getAttribute("data-owner");
+          $("lookupAddr").value = addr;
+          loadScans(addr);
+        });
+      });
     }).catch(function(){});
     </script>
   </body>

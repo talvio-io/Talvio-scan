@@ -245,6 +245,14 @@ async function run() {
         count: ready.length,
         scanTotal: (claimableScanTotal / 1000000000000000000n).toString(),
         wallets: byOwner.size,
+        top: [...byOwner.entries()]
+          .map(([owner, list]) => ({
+            owner,
+            count: list.length,
+            scan: list.reduce((sum, row) => sum + BigInt(row.scan), 0n).toString(),
+          }))
+          .sort((a, b) => Number(BigInt(b.scan) - BigInt(a.scan)) || b.count - a.count)
+          .slice(0, 12),
         how: "Open https://talvio.id/claims/<wallet lowercase>.json and submit every tx exactly.",
         note,
       },
