@@ -1,11 +1,11 @@
 {
-  "generatedAtUtc": "2026-11-30T04:17:51Z",
+  "generatedAtUtc": "2026-11-30T16:02:42Z",
   "chainId": 56,
   "claim": "0xc64a804CB03019d9e438B4e1B0Dd5d0f3dC13a7a",
   "nft": "0x7De1Ee0E8E2228D2b7826dE5c9A330Bf8107372C",
-  "count": 1541,
-  "scanTotal": "39450000",
-  "wallets": 327,
+  "count": 1627,
+  "scanTotal": "41237500",
+  "wallets": 336,
   "top": [
     {
       "owner": "0xe56a377705c98fc05042a5c1cf8d45c8177cc452",
@@ -14,8 +14,13 @@
     },
     {
       "owner": "0x269c3cf1d6c3c556fe9ab120f2c400721d82f682",
-      "count": 22,
-      "scan": "797500"
+      "count": 24,
+      "scan": "822500"
+    },
+    {
+      "owner": "0x25885ceb065f84536284446bf2fd2f8f2c10ca97",
+      "count": 23,
+      "scan": "810000"
     },
     {
       "owner": "0x67d16b3e18668ec0239fbd6f97012bb3fa8858d6",
@@ -23,9 +28,14 @@
       "scan": "772500"
     },
     {
+      "owner": "0xdac4b81f0be13634dd40122aedcfeab87b1b6942",
+      "count": 23,
+      "scan": "762500"
+    },
+    {
       "owner": "0x43eaaa3f1d0f6b4c9ea6dc4ba93d0d95341c5806",
-      "count": 17,
-      "scan": "687500"
+      "count": 19,
+      "scan": "712500"
     },
     {
       "owner": "0x729966bf13756137cb97a7af92e81b9aebce1ddd",
@@ -34,38 +44,28 @@
     },
     {
       "owner": "0x16ebd0489ab3e7a0e7eef8d178f28893aac94263",
-      "count": 22,
-      "scan": "560000"
+      "count": 24,
+      "scan": "585000"
     },
     {
       "owner": "0xaf68d8f4554e0ae38ce8cbe54144e0ade319e161",
-      "count": 22,
-      "scan": "560000"
+      "count": 24,
+      "scan": "585000"
     },
     {
       "owner": "0x0cfb990c48d99e80d48ba52500d8e8fa653c953c",
-      "count": 22,
-      "scan": "560000"
-    },
-    {
-      "owner": "0x25885ceb065f84536284446bf2fd2f8f2c10ca97",
-      "count": 21,
-      "scan": "547500"
+      "count": 24,
+      "scan": "585000"
     },
     {
       "owner": "0xc3895356563af739d1d51d66aa0e4b1a87665f61",
-      "count": 21,
-      "scan": "547500"
+      "count": 23,
+      "scan": "572500"
     },
     {
       "owner": "0xb75c888715253b681fb33fb1f31a8c9b9e8829a9",
-      "count": 20,
-      "scan": "535000"
-    },
-    {
-      "owner": "0xdaee9ef06d9f51254dddcd592ef53a3bf1836383",
-      "count": 20,
-      "scan": "535000"
+      "count": 22,
+      "scan": "560000"
     }
   ],
   "how": "Open https://talvio.id/claims/<wallet lowercase>.json and submit every tx exactly.",
