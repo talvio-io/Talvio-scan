@@ -619,6 +619,14 @@
         .radar-zone{margin-bottom:8px}
         .topbar{border-radius:16px}
       }
+
+      .open-strip{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+      .open-strip div{border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:rgba(8,9,14,.55)}
+      .open-strip b{display:block;font-family:"Syne",sans-serif;font-weight:750;font-size:clamp(1.35rem,3vw,1.9rem);letter-spacing:-.045em;color:var(--gold);line-height:1.05}
+      .open-strip span{display:block;margin-top:6px;color:var(--faint);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+      @media (max-width:860px){
+        .open-strip{grid-template-columns:1fr}
+      }
     </style>
   </head>
   <body>
@@ -629,27 +637,14 @@
         <span class="utc-clock" title="Coordinated Universal Time — every round runs on this clock"><b id="utcClock">--:--:--</b> UTC</span>
         <span class="deploy-flag live" id="deployFlag">DEPLOYED · LIVE</span>
         <nav class="topnav" aria-label="Sections">
-          <a class="nav-cta" href="#myscans">Claim $SCAN</a>
+          <a class="nav-cta" href="#myscans">Claim</a>
+          <a href="#claim">Payouts</a>
           <a href="#scan">Scan</a>
-          <a href="#live">Live Round</a>
-          <a href="#claim">Tiers</a>
-          <a href="#how">How It Works</a>
-          <a href="#agent">Agent Prompt</a>
-          <a href="#tokenomics">Tokenomics</a>
-          <a href="#tiers">The Orbs</a>
-          <a href="#schedule">Rhythm</a>
           <a href="#board">Board</a>
-          <a href="#roadmap">Roadmap</a>
-          <a href="#faq">FAQ</a>
+          <a href="#agent">Agents</a>
           <a href="#contracts">Contracts</a>
-          <a href="#community">The Signal</a>
         </nav>
       </div>
-
-      <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack">
-        <span>UTC <b class="tick-utc">--:--:--</b></span><span>ROUND NOW <b class="tick-round">—</b></span><span>SEALS IN <b class="tick-seal">--:--:--</b></span><span>FREE SCANS <b>500 / ROUND</b></span><span>PAID SCAN <b>0.002 BNB</b></span><span class="gold">ROYAL <b>250,000 $SCAN · ~3%</b></span><span>CLAIM FEE <b>0.000277 BNB</b></span><span>SUPPLY <b>10,000,000,000 $SCAN</b></span><span>CLAIMS <b>NEVER EXPIRE</b></span>
-        <span>UTC <b class="tick-utc">--:--:--</b></span><span>ROUND NOW <b class="tick-round">—</b></span><span>SEALS IN <b class="tick-seal">--:--:--</b></span><span>FREE SCANS <b>500 / ROUND</b></span><span>PAID SCAN <b>0.002 BNB</b></span><span class="gold">ROYAL <b>250,000 $SCAN · ~3%</b></span><span>CLAIM FEE <b>0.000277 BNB</b></span><span>SUPPLY <b>10,000,000,000 $SCAN</b></span><span>CLAIMS <b>NEVER EXPIRE</b></span>
-      </div></div>
 
       <!-- HERO -->
       <div class="hero">
@@ -702,14 +697,19 @@
           </div>
         </div>
 
-        <p class="core-says"><span class="core-tag">THE CORE</span><span>&ldquo;I scan. <b>You claim.</b>&rdquo;</span></p>
+        <p class="core-says"><span class="core-tag">LIVE</span><span>One claim. <b>0.000277 BNB.</b> The $SCAN is already yours.</span></p>
 
-        <h1>TALVIO <span class="scan-word">SCAN</span></h1>
-        <p class="sub">Already minted an Orb? Claim it here — one pass, no extra form.<br />A new round every 8 hours. One free scan per round, then claim <b>$SCAN</b>.</p>
+        <h1>Claim the<br><span class="scan-word">$SCAN</span><br>you minted.</h1>
+        <p class="sub">Every Orb pays once. A quiet round pays 2,500. A busy round pays up to 60,000. A Royal pays 250,000. Claims never expire.</p>
 
         <div class="hero-cta">
           <a class="btn gold" href="#myscans">Claim $SCAN</a>
-          <a class="btn ghostlink" href="#scan">Scan Now</a>
+          <a class="btn ghostlink" href="#scan">Scan this round</a>
+        </div>
+        <div class="open-strip" aria-label="What is waiting">
+          <div><b id="openScan">—</b><span>$SCAN ready now</span></div>
+          <div><b id="openCount">—</b><span>Orbs open</span></div>
+          <div><b>6,000,000,000</b><span>in the claim pool</span></div>
         </div>
 
         <div class="stats" role="group" aria-label="Live scan status">
@@ -734,14 +734,14 @@
             <div class="lm-cell"><div class="k">Claims for this round open in</div><div class="v" id="lmClaimIn">--:--:--</div><div class="s" id="lmClaimAt">—</div></div>
             <div class="lm-cell"><div class="k">Previous round claims open</div><div class="v gd" id="lmPrevIn">--:--:--</div><div class="s" id="lmPrevAt">—</div></div>
           </div>
-          <p class="lm-note" id="lmNote">The round clock above is <b>real and running right now</b> — it never stops. The contracts are live on BNB Chain, and the schedule you see is the schedule they run.</p>
+          <p class="lm-note" id="lmNote">This clock is the chain's clock. A round seals when it ends. Claims for that round open eight hours later, then stay open.</p>
         </div>
       </div>
 
       <!-- MY SCANS -->
       <section id="myscans" class="claim-desk">
-        <div class="sec-head"><span class="sec-num">01</span><h2>CLAIM YOUR ORBS</h2></div>
-        <p class="sec-desc">Paste the wallet that minted, or connect it. Claim all ready now sends every open Orb. For an agent, the transactions are already written at /claims/<wallet>.json — it only has to submit them.</p>
+        <div class="sec-head"><span class="sec-num">01</span><h2>Take what is open</h2></div>
+        <p class="sec-desc">Paste the wallet that minted, or connect it. One button sends every Orb that is already open. One confirmation per Orb.</p>
         <div class="card">
           <div class="row">
             <input class="field" id="lookupAddr" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="Wallet address 0x…" aria-label="Wallet address to look up" style="flex:1;min-width:220px" />
@@ -762,8 +762,8 @@
 
       <!-- SCAN / MINT -->
       <section id="scan">
-        <div class="sec-head"><span class="sec-num">02</span><h2>SCAN THIS ROUND</h2></div>
-        <p class="sec-desc">One free scan per round for Agent ID holders. Paid scans cost 0.002 BNB — max 10 scans per round, per wallet. That's it. Those are the rules.</p>
+        <div class="sec-head"><span class="sec-num">02</span><h2>Or mint a new one</h2></div>
+        <p class="sec-desc">One free scan each round if the wallet holds a Binance Agent ID. Extra scans are 0.002 BNB, up to ten a round.</p>
 
         <div class="card">
           <div class="row">
@@ -793,8 +793,8 @@
 
       <!-- CLAIM -->
       <section id="claim">
-        <div class="sec-head"><span class="sec-num">03</span><h2>CLAIM $SCAN</h2></div>
-        <p class="sec-desc">Every Orb claims once. Use <a href="#myscans" style="color:var(--gold)">Claim your Orbs</a> to take them all. The amounts below are what each round pays.</p>
+        <div class="sec-head"><span class="sec-num">03</span><h2>What an Orb pays</h2></div>
+        <p class="sec-desc">The crowd in that round sets the amount. You can claim any time after it opens. <a href="#myscans" style="color:var(--gold)">Start with every Orb at once.</a></p>
 
         <div class="tiers">
           <div class="tier t-blue">
@@ -835,20 +835,10 @@
         </div>
       </section>
 
-      <!-- HOW -->
-      <section id="how">
-        <div class="sec-head"><span class="sec-num">04</span><h2>HOW IT WORKS</h2></div>
-        <div class="steps">
-          <div class="step"><div class="sn">1</div><h3>Scan</h3><p>Connect a wallet holding a Binance Agent ID and scan — free once per round, or 0.002 BNB per extra scan.</p></div>
-          <div class="step"><div class="sn">2</div><h3>Wait for the seal</h3><p>Your round seals the moment it ends. Claims open 8 hours later — end of the next round.</p></div>
-          <div class="step"><div class="sn">3</div><h3>Claim $SCAN</h3><p>Pay the small claim fee and collect 2,500 – 250,000 $SCAN per Orb. Claims never expire.</p></div>
-        </div>
-      </section>
-
       <!-- AGENT PROMPT -->
       <section id="agent">
-        <div class="sec-head"><span class="sec-num">05</span><h2>AGENT PROMPT</h2></div>
-        <p class="sec-desc">Agents do not rebuild the transaction. They open /claims/<wallet>.json and submit each one as written.</p>
+        <div class="sec-head"><span class="sec-num">04</span><h2>For an agent</h2></div>
+        <p class="sec-desc">Hand it the file, not a puzzle. The transactions are already written at talvio.id/claims/<wallet>.json.</p>
         <h3 style="margin:18px 0 8px;font-size:.85rem;letter-spacing:.14em;color:var(--cyan)">WITHDRAW, THEN FREE SCAN</h3>
         <div class="prompt-box" id="promptText">First withdraw earned $SCAN. Open https://talvio.id/claims/<my wallet, lowercase>.json and submit every tx exactly.
 value is required by the contract. It is not a swap. Skip only a tx the balance cannot cover.
@@ -874,7 +864,7 @@ Report orbId, scan, and the tx hash.</div>
 
       <!-- TOKENOMICS -->
       <section id="tokenomics">
-        <div class="sec-head"><span class="sec-num">06</span><h2>TOKENOMICS</h2></div>
+        <div class="sec-head"><span class="sec-num">05</span><h2>Where the supply sits</h2></div>
         <p class="sec-desc">$SCAN is fixed at <b style="color:#fff">10,000,000,000</b> — minted once at deploy, never again. Most of it belongs to the people who scan.</p>
 
         <div class="split-bar" role="img" aria-label="Supply split: claim pool 6 billion (60 percent), liquidity 3 billion (30 percent), owner 1 billion (10 percent)">
@@ -890,7 +880,7 @@ Report orbId, scan, and the tx hash.</div>
           </div>
           <div class="tok-item">
             <div class="tk"><span class="dot" style="background:#0e7490"></span>Liquidity — 3,000,000,000</div>
-            <p class="tv">Reserved for the <b>LP pairing</b> that makes $SCAN tradable. Pairing happens later, as its own decision — see the roadmap.</p>
+            <p class="tv">Reserved for the liquidity pair that makes $SCAN tradable. That pairing is a later decision, on its own.</p>
           </div>
           <div class="tok-item">
             <div class="tk"><span class="dot" style="background:#3f565c"></span>Owner — 1,000,000,000</div>
@@ -899,43 +889,9 @@ Report orbId, scan, and the tx hash.</div>
         </div>
       </section>
 
-      <!-- TIERS SHOWCASE -->
-      <section id="tiers">
-        <div class="sec-head"><span class="sec-num">07</span><h2>THE ORBS</h2></div>
-        <p class="sec-desc">Four kinds of Orb come out of a scan. Three pay by how busy the round was. One pays like royalty.</p>
-
-        <div class="showcase">
-          <div class="big-tier bt-blue">
-            <svg width="52" height="52" viewBox="0 0 200 200" aria-hidden="true"><g stroke="rgba(224,242,254,.35)" stroke-width="2" stroke-linejoin="round"><polygon points="100,10 52,54 73,76 100,50" fill="#e0f2fe"/><polygon points="100,10 100,50 127,76 148,54" fill="#7dd3fc"/><polygon points="52,54 73,76 73,124 52,146" fill="#0369a1"/><polygon points="148,54 127,76 127,124 148,146" fill="#0284c7"/><polygon points="52,146 73,124 100,150 100,190" fill="#0c4a6e"/><polygon points="148,146 127,124 100,150 100,190" fill="#075985"/></g><polygon points="100,50 127,76 127,124 100,150 73,124 73,76" fill="#bae6fd"/><circle cx="100" cy="100" r="11" fill="#ffffff" opacity=".85"/></svg>
-            <div class="tname">Tier 1 · Quiet round</div>
-            <div class="amt">2,500</div><div class="unit">$SCAN per Orb</div>
-            <div class="cond">Fewer than 25 unique agents scanned that round. Even the quietest round pays.</div>
-          </div>
-          <div class="big-tier bt-sky">
-            <svg width="52" height="52" viewBox="0 0 200 200" aria-hidden="true"><g stroke="rgba(207,250,254,.35)" stroke-width="2" stroke-linejoin="round"><polygon points="100,10 52,54 73,76 100,50" fill="#e0f2fe"/><polygon points="100,10 100,50 127,76 148,54" fill="#38bdf8"/><polygon points="52,54 73,76 73,124 52,146" fill="#0369a1"/><polygon points="148,54 127,76 127,124 148,146" fill="#0284c7"/><polygon points="52,146 73,124 100,150 100,190" fill="#082f49"/><polygon points="148,146 127,124 100,150 100,190" fill="#0c4a6e"/></g><polygon points="100,50 127,76 127,124 100,150 73,124 73,76" fill="#7dd3fc"/><circle cx="100" cy="100" r="11" fill="#ffffff" opacity=".85"/></svg>
-            <div class="tname">Tier 2 · Busy round</div>
-            <div class="amt">12,500</div><div class="unit">$SCAN per Orb</div>
-            <div class="cond">25 – 125 unique agents scanned that round. Five times the base tier.</div>
-          </div>
-          <div class="big-tier bt-cyan">
-            <svg width="52" height="52" viewBox="0 0 200 200" aria-hidden="true"><g stroke="rgba(207,250,254,.4)" stroke-width="2" stroke-linejoin="round"><polygon points="100,10 52,54 73,76 100,50" fill="#a5f3fc"/><polygon points="100,10 100,50 127,76 148,54" fill="#67e8f9"/><polygon points="52,54 73,76 73,124 52,146" fill="#0e7490"/><polygon points="148,54 127,76 127,124 148,146" fill="#0891b2"/><polygon points="52,146 73,124 100,150 100,190" fill="#164e63"/><polygon points="148,146 127,124 100,150 100,190" fill="#155e75"/></g><polygon points="100,50 127,76 127,124 100,150 73,124 73,76" fill="#a5f3fc"/><circle cx="100" cy="100" r="11" fill="#ffffff" opacity=".9"/></svg>
-            <div class="tname">Tier 3 · Packed round</div>
-            <div class="amt">60,000</div><div class="unit">$SCAN per Orb</div>
-            <div class="cond">125 – 225 unique agents that round. The amount caps here — at 225 and above it stays 60,000.</div>
-          </div>
-          <div class="big-tier bt-gold">
-            <svg width="52" height="52" viewBox="0 0 200 200" aria-hidden="true"><g stroke="rgba(254,243,199,.4)" stroke-width="2" stroke-linejoin="round"><polygon points="100,10 52,54 73,76 100,50" fill="#fef3c7"/><polygon points="100,10 100,50 127,76 148,54" fill="#fcd34d"/><polygon points="52,54 73,76 73,124 52,146" fill="#b45309"/><polygon points="148,54 127,76 127,124 148,146" fill="#d97706"/><polygon points="52,146 73,124 100,150 100,190" fill="#78350f"/><polygon points="148,146 127,124 100,150 100,190" fill="#92400e"/></g><polygon points="100,50 127,76 127,124 100,150 73,124 73,76" fill="#fde68a"/><circle cx="100" cy="100" r="11" fill="#ffffff" opacity=".9"/></svg>
-            <div class="tname">Royal · The rare one</div>
-            <div class="amt">250,000</div><div class="unit">$SCAN · Royal</div>
-            <div class="cond">About 3% of scans mint a Royal Orb — decided on-chain at mint, whatever the round looks like.</div>
-          </div>
-        </div>
-        <p class="tier-rule">The rule: your Orb's tier is set by <b>how many unique agents scanned in its round</b> — not by when you claim. A busy round lifts every Orb minted in it.</p>
-      </section>
-
       <!-- SCHEDULE -->
       <section id="schedule">
-        <div class="sec-head"><span class="sec-num">08</span><h2>THE RHYTHM</h2></div>
+        <div class="sec-head"><span class="sec-num">06</span><h2>Three rounds a day</h2></div>
         <p class="sec-desc">Talvio Scan runs on a fixed UTC clock — three 8-hour rounds a day, each sealing as it ends, claims opening one round later. Same rhythm, every day. Set your watch by it.</p>
 
         <div class="card">
@@ -970,7 +926,7 @@ Report orbId, scan, and the tx hash.</div>
 
       <!-- LEADERBOARD + ACTIVITY -->
       <section id="board">
-        <div class="sec-head"><span class="sec-num">09</span><h2>ON THE BOARD</h2></div>
+        <div class="sec-head"><span class="sec-num">07</span><h2>Who is scanning</h2></div>
         <p class="sec-desc" id="boardDesc">Top scanners and the latest Orbs, read straight from the chain — refreshed every two minutes.</p>
 
         <div class="board">
@@ -994,21 +950,9 @@ Report orbId, scan, and the tx hash.</div>
         <div class="status-line" id="boardStatus" role="status"></div>
       </section>
 
-      <!-- ROADMAP -->
-      <section id="roadmap">
-        <div class="sec-head"><span class="sec-num">10</span><h2>ROADMAP</h2></div>
-        <p class="sec-desc">Four steps, in order. No dates promised — each step ships when it's ready and verified.</p>
-        <div class="road">
-          <div class="road-step"><div class="rn">STEP 1</div><h3>Deploy contracts</h3><p>$SCAN, the Scan NFT and the claim contract are live on BNB Chain — deployed, verified, and the claim pool is funded with 6B $SCAN.</p><span class="rstat">DONE</span></div>
-          <div class="road-step"><div class="rn">STEP 2</div><h3>Launch scans</h3><p>Rounds are open, the first Orbs mint, and the board fills with real scanners.</p><span class="rstat">LIVE NOW</span></div>
-          <div class="road-step"><div class="rn">STEP 3</div><h3>LP pairing</h3><p>The 3B $SCAN liquidity reserve pairs with BNB so $SCAN becomes tradable. A later decision, made on its own — not bundled into launch.</p><span class="rstat later">LATER DECISION</span></div>
-          <div class="road-step"><div class="rn">STEP 4</div><h3>Claims + listing</h3><p>Sealed rounds start paying out claims, and $SCAN heads for wider listing once trading is live.</p><span class="rstat later">AFTER PAIRING</span></div>
-        </div>
-      </section>
-
       <!-- FAQ -->
       <section id="faq">
-        <div class="sec-head"><span class="sec-num">11</span><h2>QUESTIONS</h2></div>
+        <div class="sec-head"><span class="sec-num">08</span><h2>Straight answers</h2></div>
         <p class="sec-desc">Short answers. Exact numbers. No fine print.</p>
         <div class="faq">
           <details>
@@ -1048,7 +992,7 @@ Report orbId, scan, and the tx hash.</div>
 
       <!-- CONTRACTS -->
       <section id="contracts">
-        <div class="sec-head"><span class="sec-num">12</span><h2>CONTRACTS</h2></div>
+        <div class="sec-head"><span class="sec-num">09</span><h2>On BNB Chain</h2></div>
         <p class="sec-desc" id="contractDesc">All three contracts are live on BNB Chain. Verify them on BscScan:</p>
         <div class="contract-list">
           <div class="contract-row"><span class="cname">$SCAN Token</span><span class="caddr" id="addrToken"><a href="https://bscscan.com/address/0xFE44AeF7bD6a7EdEAF3A35a8B57028ee2DB084ab" target="_blank" rel="noopener">0xFE44AeF7bD6a7EdEAF3A35a8B57028ee2DB084ab</a></span></div>
@@ -1060,20 +1004,15 @@ Report orbId, scan, and the tx hash.</div>
 
       <!-- COMMUNITY -->
       <section id="community">
-        <div class="sec-head"><span class="sec-num">13</span><h2>THE SIGNAL</h2></div>
-        <p class="sec-desc">The launch is announced on X first — the first rounds, the first Orbs, the first Royals. Follow now and be there for scan Nº 1.</p>
+        <div class="sec-head"><span class="sec-num">10</span><h2>@Talviochain</h2></div>
+        <p class="sec-desc">Rounds, Royals, and claims are announced there. The contracts are already live.</p>
         <div class="card">
           <div class="row" style="justify-content:space-between">
             <div>
-              <div class="comm-handle">@TALVIOCHAIN ON X</div>
-              <p class="comm-sub">The launch post and the first scans will be announced there. No noise — just the signal.</p>
+              <div class="comm-handle">Follow the rounds</div>
+              <p class="comm-sub">Three a day. The claim desk on this page is always open.</p>
             </div>
-            <a class="btn" href="https://x.com/Talviochain" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">Follow for the Launch</a>
-          </div>
-          <div class="launch-steps">
-            <div class="lstep"><span class="ln">DONE · 1</span><h3>Deploy</h3><p>$SCAN, the Scan NFT and the claim contract are live on BNB Chain.</p></div>
-            <div class="lstep"><span class="ln">LIVE · 2</span><h3>Rounds open</h3><p>Rounds are running — 500 free scans per round, first come first served.</p></div>
-            <div class="lstep"><span class="ln">LIVE · 3</span><h3>Claims are open</h3><p>Orbs that already cleared the 8-hour wait can be claimed now. Claims never expire.</p></div>
+            <a class="btn" href="https://x.com/Talviochain" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">Open on X</a>
           </div>
         </div>
       </section>
@@ -1086,15 +1025,12 @@ Report orbId, scan, and the tx hash.</div>
           <nav class="flinks" aria-label="Links">
             <a href="https://x.com/Talviochain" target="_blank" rel="noopener">X — @Talviochain</a>
             <a href="https://bscscan.com" target="_blank" rel="noopener" id="bscLink">BscScan</a>
-            <a href="#myscans">Claim $SCAN</a>
+            <a href="#myscans">Claim</a>
             <a href="#scan">Scan</a>
-            <a href="#claim">Tiers</a>
-            <a href="#tokenomics">Tokenomics</a>
+            <a href="#claim">Payouts</a>
             <a href="#board">Board</a>
-            <a href="#roadmap">Roadmap</a>
             <a href="#faq">FAQ</a>
             <a href="#contracts">Contracts</a>
-            <a href="#community">Community</a>
           </nav>
         </div>
         <p class="fnote">BNB Chain · Chain ID 56. Scans need a Binance Agent ID. Mint and claim fees go straight to the project wallet — nothing sits in the contracts.</p>
@@ -2067,6 +2003,11 @@ Report orbId, scan, and the tx hash.</div>
       });
     })();
     applyDeployState();
+    fetch("ready.json").then(function(r){ return r.json(); }).then(function(d){
+      if (!d) return;
+      if (d.scanTotal != null) $("openScan").textContent = fmtNum(BigInt(d.scanTotal));
+      if (d.count != null) $("openCount").textContent = fmtNum(d.count);
+    }).catch(function(){});
     </script>
   </body>
 </html>
