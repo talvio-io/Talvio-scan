@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <meta name="description" content="Talvio Scan — scan every round, mint an NFT, claim $SCAN. One free scan per 8-hour round for Agent ID holders on BNB Chain." />
+    <meta name="description" content="Talvio Scan — claim $SCAN for Orbs you already minted. One button, or a ready-made transaction file for your agent. BNB Chain." />
     <meta property="og:title" content="Talvio Scan" />
     <meta property="og:description" content="A new round every 8 hours. Mint an Orb, claim $SCAN — one free scan per round for Binance Agent ID holders on BNB Chain." />
     <meta property="og:type" content="website" />
@@ -20,7 +20,7 @@
     <title>Talvio Scan</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
     <style>
       :root{
         color-scheme: dark;
@@ -487,6 +487,138 @@
         .radar{transition:none}
         html{scroll-behavior:auto}
       }
+      /* ---------- 2026 look: claim desk first, quieter type ---------- */
+      :root{
+        --bg:#06070b;
+        --surface:#0c0e14;
+        --surface-2:#12151d;
+        --surface-3:#181c27;
+        --line:rgba(244,241,234,.10);
+        --line-soft:rgba(244,241,234,.06);
+        --line-cyan:rgba(94,234,212,.35);
+        --ink:#f6f3ec;
+        --muted:#b7b1a6;
+        --faint:#7d786e;
+        --cyan:#5eead4;
+        --cyan-deep:#0f766e;
+        --cyan-pale:#ccfbf1;
+        --gold:#f0b429;
+        --red:#fb7185;
+        --green:#4ade80;
+        --radius:22px;
+      }
+      body{
+        background:
+          radial-gradient(900px 480px at 85% -10%, rgba(240,180,41,.14), transparent 60%),
+          radial-gradient(800px 520px at -10% 20%, rgba(94,234,212,.12), transparent 55%),
+          var(--bg);
+        color:var(--ink);
+      }
+      body::before{
+        content:"";
+        position:fixed;inset:0;z-index:0;pointer-events:none;
+        background-image:
+          linear-gradient(rgba(246,243,236,.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(246,243,236,.04) 1px, transparent 1px);
+        background-size:80px 80px;
+        mask-image:radial-gradient(ellipse at 70% 0%, #000 10%, transparent 68%);
+      }
+      h1,h2,.brand,.step .sn,.comm-handle,.lb-rank,footer .fbrand{
+        font-family:"Syne",sans-serif;
+        font-weight:750;
+        letter-spacing:-.045em;
+        text-shadow:none;
+      }
+      .brand{font-size:1.15rem;letter-spacing:.16em;font-weight:700}
+      .topbar{
+        margin-top:14px;
+        padding:10px 14px;
+        border:1px solid var(--line);
+        border-radius:18px;
+        background:rgba(8,9,14,.78);
+        box-shadow:0 18px 50px rgba(0,0,0,.35);
+      }
+      .topnav{gap:4px 8px}
+      .topnav a{
+        border-radius:999px;
+        padding:7px 12px;
+        font-size:.78rem;
+        letter-spacing:.02em;
+        color:var(--muted);
+      }
+      .topnav a:hover{background:rgba(255,255,255,.04);color:var(--ink)}
+      .topnav a.nav-cta{
+        background:var(--gold);
+        color:#241703;
+        font-weight:800;
+      }
+      .topnav a.nav-cta:hover{color:#241703;background:#ffd36a}
+      .hero{
+        display:grid;
+        grid-template-columns:minmax(0,1.15fr) minmax(220px,.8fr);
+        column-gap:36px;
+        row-gap:8px;
+        text-align:left;
+        align-items:center;
+        padding:42px 0 8px;
+      }
+      .hero-line{display:none}
+      .radar-zone{grid-column:2;grid-row:1 / span 5}
+      .core-says,.hero h1,.hero .sub,.hero-cta{grid-column:1}
+      .core-says{justify-content:flex-start;margin:0}
+      .hero h1{
+        font-size:clamp(3.2rem,7vw,5.4rem);
+        letter-spacing:-.06em;
+        line-height:.9;
+        margin-top:8px;
+      }
+      .hero h1 .scan-word{color:var(--gold);text-shadow:none}
+      .hero .sub{margin:12px 0 0;max-width:460px}
+      .hero-cta{justify-content:flex-start;margin-top:22px}
+      .stats,.stat-note,.live-monitor{grid-column:1 / -1}
+      .stats{
+        margin-top:28px;
+        border:1px solid var(--line);
+        border-radius:20px;
+        overflow:hidden;
+        background:rgba(12,14,20,.72);
+      }
+      .stat-note{text-align:left;margin-left:4px}
+      .live-monitor{
+        border-color:rgba(94,234,212,.22);
+        background:
+          linear-gradient(180deg, rgba(94,234,212,.06), transparent 40%),
+          var(--surface);
+      }
+      section::before{opacity:.35}
+      section::after{display:none}
+      h2{letter-spacing:-.045em;font-size:clamp(2.4rem,6vw,3.8rem)}
+      .sec-num{font-family:"JetBrains Mono",monospace;color:var(--gold)}
+      .sec-num::after{background:rgba(240,180,41,.45)}
+      .card{
+        background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015));
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+      }
+      #myscans.claim-desk .card{
+        border-color:rgba(240,180,41,.45);
+        background:
+          radial-gradient(500px 180px at 100% 0%, rgba(240,180,41,.16), transparent 60%),
+          linear-gradient(180deg, #16130c, #0c0e14);
+      }
+      #myscans.claim-desk h2{color:var(--gold)}
+      .btn{background:var(--cyan);color:#04221d;box-shadow:0 12px 30px rgba(94,234,212,.18)}
+      .btn.gold{background:var(--gold);color:#241703}
+      .prompt-box{color:#d7fff6;background:#07080c}
+      .tier,.fact,.step,.tok-item,.big-tier,.board-card,.road-step,.faq details{
+        background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.012));
+      }
+      @media (max-width:860px){
+        .hero{display:block;text-align:center;padding-top:28px}
+        .hero-cta,.core-says{justify-content:center}
+        .hero .sub,.stat-note{margin-left:auto;margin-right:auto;text-align:center}
+        .radar-zone{margin-bottom:8px}
+        .topbar{border-radius:16px}
+      }
     </style>
   </head>
   <body>
@@ -607,7 +739,7 @@
       </div>
 
       <!-- MY SCANS -->
-      <section id="myscans">
+      <section id="myscans" class="claim-desk">
         <div class="sec-head"><span class="sec-num">01</span><h2>CLAIM YOUR ORBS</h2></div>
         <p class="sec-desc">Paste the wallet that minted, or connect it. Claim all ready now sends every open Orb. For an agent, the transactions are already written at /claims/<wallet>.json — it only has to submit them.</p>
         <div class="card">
