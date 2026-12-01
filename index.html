@@ -275,7 +275,8 @@
       .split-seg .sn2{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
       .seg-claim{flex:6;background:linear-gradient(135deg,#22d3ee,#0891b2);color:#032630}
       .seg-lp{flex:3;background:linear-gradient(135deg,#155e75,#0e7490);color:#ecfeff}
-      .seg-owner{flex:1.6;background:var(--surface-3);color:var(--muted)}
+      .seg-owner{flex:.85;background:var(--surface-3);color:var(--muted)}
+      .seg-bonus{flex:.85;background:linear-gradient(135deg,#f5c542,#b8860b);color:#2a1d00}
       .seg-owner .sp{color:var(--ink)}
       .tok-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:14px}
       .tok-item{background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid var(--line);border-radius:var(--radius);padding:26px}
@@ -896,10 +897,11 @@ Report orbId, scan, and the tx hash.</div>
         <div class="sec-head"><span class="sec-num">05</span><h2>Where the supply sits</h2></div>
         <p class="sec-desc">$SCAN is fixed at <b style="color:#fff">10,000,000,000</b> — minted once at deploy, never again. Most of it belongs to the people who scan.</p>
 
-        <div class="split-bar" role="img" aria-label="Supply split: claim pool 6 billion (60 percent), liquidity 3 billion (30 percent), owner 1 billion (10 percent)">
+        <div class="split-bar" role="img" aria-label="Supply split: claim pool 6 billion (60 percent), liquidity 3 billion (30 percent), claim bonus pool 500 million (5 percent), owner 500 million (5 percent)">
           <div class="split-seg seg-claim"><span class="sp">60%</span><span class="sn2">Claim pool · 6B</span></div>
           <div class="split-seg seg-lp"><span class="sp">30%</span><span class="sn2">LP · 3B</span></div>
-          <div class="split-seg seg-owner"><span class="sp">10%</span><span class="sn2">Owner · 1B</span></div>
+          <div class="split-seg seg-bonus"><span class="sp">5%</span><span class="sn2">Bonus · 500M</span></div>
+          <div class="split-seg seg-owner"><span class="sp">5%</span><span class="sn2">Owner · 500M</span></div>
         </div>
 
         <div class="tok-legend">
@@ -912,8 +914,12 @@ Report orbId, scan, and the tx hash.</div>
             <p class="tv">Reserved for the liquidity pair that makes $SCAN tradable. That pairing is a later decision, on its own.</p>
           </div>
           <div class="tok-item">
-            <div class="tk"><span class="dot" style="background:#3f565c"></span>Owner — 1,000,000,000</div>
-            <p class="tv">The project's share for running and growing Talvio Scan. <b>No presale, no team vesting maze</b> — one wallet, visible on-chain.</p>
+            <div class="tk"><span class="dot" style="background:#f5c542"></span>Claim bonus pool — 500,000,000</div>
+            <p class="tv">Carved out of the owner share and locked in the verified Claim Bonus contract. Pays <b>+40% on free claims</b> and a flat <b>+100,000 on paid claims</b>, automatically with every claim.</p>
+          </div>
+          <div class="tok-item">
+            <div class="tk"><span class="dot" style="background:#3f565c"></span>Owner — 500,000,000</div>
+            <p class="tv">What remains of the project's original 1B share after 500M moved to the claim bonus pool, for running and growing Talvio Scan. <b>No presale, no team vesting maze</b> — one wallet, visible on-chain.</p>
           </div>
         </div>
       </section>
