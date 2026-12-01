@@ -624,6 +624,10 @@
       .open-strip div{border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:rgba(8,9,14,.55)}
       .open-strip b{display:block;font-family:"Syne",sans-serif;font-weight:750;font-size:clamp(1.35rem,3vw,1.9rem);letter-spacing:-.045em;color:var(--gold);line-height:1.05}
       .open-strip span{display:block;margin-top:6px;color:var(--faint);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+      .bonus-strip{grid-column:1 / -1;border:1px solid var(--gold);border-radius:18px;padding:18px;margin-top:12px;background:rgba(8,9,14,.55)}
+      .bonus-strip h3{margin:0 0 6px;font-family:"Syne",sans-serif;font-size:clamp(1.15rem,2.6vw,1.6rem);letter-spacing:-.03em;color:var(--gold)}
+      .bonus-strip p{margin:0;color:var(--faint);font-size:.95rem;line-height:1.5}
+      .bonus-strip b{color:#fff}
       .claim-board{margin-top:22px}
       .claim-board h3{margin:0 0 4px;font-size:1.05rem;letter-spacing:-.02em}
       .claim-board p{margin:0 0 12px;color:var(--faint);font-size:.9rem}
@@ -723,6 +727,13 @@
           <div><b id="openScan">—</b><span>$SCAN ready now</span></div>
           <div><b id="openCount">—</b><span>Orbs open</span></div>
           <div><b>6,000,000,000</b><span>in the claim pool</span></div>
+        </div>
+        <div class="bonus-strip" aria-label="Claim bonus">
+          <h3>CLAIM BONUS — paid with every claim, automatically</h3>
+          <p>Every claim now earns a bonus on top, in the same claim — no extra step, no separate claim.
+          Free scans earn <b>+40%</b> of the claim amount (a 12,500 claim pays <b>17,500</b> in total).
+          Paid scans earn a flat <b>+100,000 $SCAN</b> each.
+          Bonus pool: <b>500,000,000 $SCAN</b>. Claim all at once or one by one — the bonus is per Orb and never expires.</p>
         </div>
 
         <div class="stats" role="group" aria-label="Live scan status">
@@ -996,6 +1007,10 @@ Report orbId, scan, and the tx hash.</div>
           <details>
             <summary>What are my chances of a Royal Orb?<span class="fx" aria-hidden="true">+</span></summary>
             <div class="fa">About <b>3% of scans</b> mint a Royal Orb, decided on-chain at the moment of the scan. A Royal pays <b>250,000 $SCAN</b> regardless of how busy its round was.</div>
+          </details>
+          <details>
+            <summary>What is the claim bonus?<span class="fx" aria-hidden="true">+</span></summary>
+            <div class="fa">Every claim pays a bonus on top, automatically, in the same claim. Free scans earn <b>+40%</b> of the claim amount — a 12,500 $SCAN claim pays <b>17,500</b> in total. Paid scans earn a flat <b>+100,000 $SCAN</b> per Orb. The bonus is per Orb, so claiming 30 Orbs earns it 30 times, whether you claim all at once or one by one. It comes from a <b>500,000,000 $SCAN</b> bonus pool and never expires.</div>
           </details>
           <details>
             <summary>Do claims expire?<span class="fx" aria-hidden="true">+</span></summary>
