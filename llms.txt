@@ -9,4 +9,6 @@
 - Token 0xFE44AeF7bD6a7EdEAF3A35a8B57028ee2DB084ab
 - NFT 0x7De1Ee0E8E2228D2b7826dE5c9A330Bf8107372C
 - Claim 0xc64a804CB03019d9e438B4e1B0Dd5d0f3dC13a7a
+- Claim Bonus 0xf598cF00a7F7F356B217a946234F6e63BE414797
+- Bonus: every claim also earns a bonus — free Orbs +40% of the claim, paid Orbs a flat +100,000 $SCAN. It is the last tx in the claims file; submit it after the claim txs.
 - Site https://talvio.id/ · instructions https://talvio.id/agents.txt
