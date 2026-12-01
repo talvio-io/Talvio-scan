@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deploy ScanBonus — Talvio Scan</title>
+<style>
+  body{font-family:system-ui,sans-serif;background:#06181d;color:#e8fbff;margin:0;padding:24px;max-width:760px;margin-inline:auto}
+  h1{font-size:22px} h2{font-size:16px;margin-top:28px}
+  .card{background:#0a2530;border:1px solid #155e6b;border-radius:12px;padding:16px;margin-top:12px}
+  button{background:#19d3e6;color:#04222b;border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer}
+  button:disabled{opacity:.45;cursor:default}
+  input{width:100%;box-sizing:border-box;background:#04222b;color:#e8fbff;border:1px solid #155e6b;border-radius:8px;padding:9px;margin:4px 0 10px}
+  .mono{font-family:ui-monospace,monospace;font-size:12px;word-break:break-all}
+  #log{white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:12px;background:#02141a;border-radius:8px;padding:12px;min-height:120px;margin-top:12px}
+  .ok{color:#5df08a}.err{color:#ff8080}.dim{color:#8fb6bd}
+</style>
+</head>
+<body>
+<h1>Deploy ScanBonus — Talvio Scan</h1>
+<p class="dim">Owner tool. Everything is signed by your wallet; keys never leave it.
+Bonus rules baked into the contract: free scans earn <b>+40%</b> of their claim amount,
+paid scans earn a flat <b>+100,000 $SCAN</b>. Each Scan earns its bonus once, paid to its owner,
+in the same claim sweep (the bonus tx is appended to the wallet's claim file).</p>
+
+<div class="card">
+  <h2>0 · Wallet</h2>
+  <button id="btnConnect">Connect wallet</button>
+  <p class="mono" id="walletLine">Not connected. Use the Talvio Scan owner wallet — it holds the $SCAN that funds the pool.</p>
+</div>
+
+<div class="card">
+  <h2>1 · Deploy ScanBonus</h2>
+  <p class="dim">Constructor wires the live contracts: $SCAN token, Scan NFT, Claim.</p>
+  <button id="btnDeploy" disabled>Deploy ScanBonus</button>
+  <p class="mono" id="bonusLine"></p>
+</div>
+
+<div class="card">
+  <h2>2 · Fund the bonus pool</h2>
+  <p class="dim">Transfers $SCAN from your wallet to the bonus contract. Default is the agreed pool.</p>
+  <label>Pool amount ($SCAN)</label>
+  <input id="fundAmount" value="500000000">
+  <button id="btnFund" disabled>Fund pool</button>
+  <p class="mono" id="fundLine"></p>
+</div>
+
+<div class="card">
+  <h2>3 · Mark paid scans</h2>
+  <p class="dim">Reads the paid token ids from the Scanned event on-chain (scanned in your browser) and marks them in batches.
+  Run it again later for newer paid scans — already-marked ids are harmless.</p>
+  <button id="btnPaid" disabled>Scan chain &amp; mark paid scans (<span id="paidCount">?</span> ids)</button>
+  <p class="mono" id="paidLine"></p>
+</div>
+
+<div class="card">
+  <h2>4 · Report back</h2>
+  <p class="dim">Send the ScanBonus address to Muse. The claim files, skill.md and the site get wired to it next — from that moment every claim carries its bonus automatically.</p>
+  <p class="mono" id="reportLine"></p>
+</div>
+
+<div id="log"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script>
+const TOKEN = "0xFE44AeF7bD6a7EdEAF3A35a8B57028ee2DB084ab";
+const NFT   = "0x7De1Ee0E8E2228D2b7826dE5c9A330Bf8107372C";
+const CLAIM = "0xc64a804CB03019d9e438B4e1B0Dd5d0f3dC13a7a";
+const OWNER_EXPECTED = "0x740F2442ea242c1aeeD03E52F9AcB37fe00f5A69";
+let PAID_IDS = [];
+const BONUS_ABI = [
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "_token",
+        "type": "address"
+      },
+      {
+        "internalType": "address",
+        "name": "_nft",
+        "type": "address"
+      },
+      {
+        "internalType": "address",
+        "name": "_claimContract",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "constructor"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": false,
+        "internalType": "bool",
+        "name": "active",
+        "type": "bool"
+      }
+    ],
+    "name": "ActiveSet",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "wallet",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "tokenId",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "amount",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "bool",
+        "name": "paid",
+        "type": "bool"
+      }
+    ],
+    "name": "BonusFor",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "wallet",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "total",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "count",
+        "type": "uint256"
+      }
+    ],
+    "name": "BonusPaid",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "count",
+        "type": "uint256"
+      }
+    ],
+    "name": "PaidSet",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "to",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "amount",
+        "type": "uint256"
+      }
+    ],
+    "name": "Withdrawn",
+    "type": "event"
+  },
+  {
+    "inputs": [],
+    "name": "FREE_BONUS_PERCENT",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "PAID_BONUS",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "active",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "bonusCount",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "tokenId",
+        "type": "uint256"
+      }
+    ],
+    "name": "bonusOf",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "name": "bonused",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256[]",
+        "name": "tokenIds",
+        "type": "uint256[]"
+      }
+    ],
+    "name": "claimBonus",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "claimContract",
+    "outputs": [
+      {
+        "internalType": "contract IScanClaim",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "name": "isPaid",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "nft",
+    "outputs": [
+      {
+        "internalType": "contract IScanNFT",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "owner",
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "poolBalance",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bool",
+        "name": "_active",
+        "type": "bool"
+      }
+    ],
+    "name": "setActive",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256[]",
+        "name": "tokenIds",
+        "type": "uint256[]"
+      },
+      {
+        "internalType": "bool",
+        "name": "paid",
+        "type": "bool"
+      }
+    ],
+    "name": "setPaid",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "token",
+    "outputs": [
+      {
+        "internalType": "contract IERC20",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "totalBonusesPaid",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "newOwner",
+        "type": "address"
+      }
+    ],
+    "name": "transferOwnership",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "amount",
+        "type": "uint256"
+      }
+    ],
+    "name": "withdraw",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  }
+];
+const BONUS_BYTECODE = "60e06040525f805460ff60a01b1916600160a01b179055348015610021575f80fd5b5060405161109a38038061109a83398101604081905261004091610089565b6001600160a01b0392831660805290821660a0521660c0525f80546001600160a01b031916331790556100c9565b80516001600160a01b0381168114610084575f80fd5b919050565b5f805f6060848603121561009b575f80fd5b6100a48461006e565b92506100b26020850161006e565b91506100c06040850161006e565b90509250925092565b60805160a05160c051610f766101245f395f81816101e4015281816103f60152610c3b01525f818161019201526104cb01525f81816102b30152818161066601528181610763015281816108a40152610a5a0152610f765ff3fe608060405234801561000f575f80fd5b5060043610610111575f3560e01c80638634fe5c1161009e578063c803d4461161006e578063c803d44614610244578063cd392a8314610266578063f2fde38b14610288578063fb3d3df21461029b578063fc0c546a146102ae575f80fd5b80638634fe5c1461020f5780638da5cb5b1461021757806396365d4414610229578063acec338a14610231575f80fd5b80633c5ea4c0116100e45780633c5ea4c01461018457806347ccca021461018d57806364b1df3f146101cc57806366345da4146101df5780637aae711a14610206575f80fd5b806302fb0c5e1461011557806315d86c911461013d5780631764303d1461015c5780632e1a7d4d14610171575b5f80fd5b5f5461012890600160a01b900460ff1681565b60405190151581526020015b60405180910390f35b61014e69152d02c7e14af680000081565b604051908152602001610134565b61016f61016a366004610d19565b6102d5565b005b61016f61017f366004610d58565b610853565b61014e60035481565b6101b47f000000000000000000000000000000000000000000000000000000000000000081565b6040516001600160a01b039091168152602001610134565b61016f6101da366004610d7f565b610992565b6101b47f000000000000000000000000000000000000000000000000000000000000000081565b61014e60045481565b61014e602881565b5f546101b4906001600160a01b031681565b61014e610a43565b61016f61023f366004610dd2565b610ad0565b610128610252366004610d58565b60016020525f908152604090205460ff1681565b610128610274366004610d58565b60026020525f908152604090205460ff1681565b61016f610296366004610e01565b610b50565b61014e6102a9366004610d58565b610bdf565b6101b47f000000000000000000000000000000000000000000000000000000000000000081565b5f54600160a01b900460ff166103255760405162461bcd60e51b815260206004820152601060248201526f626f6e7573206e6f742061637469766560801b60448201526064015b60405180910390fd5b806103605760405162461bcd60e51b815260206004820152600b60248201526a0cadae0e8f240c4c2e8c6d60ab1b604482015260640161031c565b5f805b8281101561060e575f84848381811061037e5761037e610e1c565b602090810292909201355f81815260019093526040909220549192505060ff16156103e05760405162461bcd60e51b8152602060048201526012602482015271189bdb9d5cc8185b1c9958591e481c185a5960721b604482015260640161031c565b60405163dbe7e3bd60e01b8152600481018290527f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03169063dbe7e3bd90602401602060405180830381865afa158015610443573d5f803e3d5ffd5b505050506040513d601f19601f820116820180604052508101906104679190610e30565b5f036104ab5760405162461bcd60e51b81526020600482015260136024820152726d61696e20636c61696d206e6f7420646f6e6560681b604482015260640161031c565b6040516331a9108f60e11b81526004810182905233906001600160a01b037f00000000000000000000000000000000000000000000000000000000000000001690636352211e90602401602060405180830381865afa158015610510573d5f803e3d5ffd5b505050506040513d601f19601f820116820180604052508101906105349190610e47565b6001600160a01b03161461057c5760405162461bcd60e51b815260206004820152600f60248201526e3737ba103a37b5b2b71037bbb732b960891b604482015260640161031c565b5f61058682610bdf565b5f838152600160208190526040909120805460ff1916909117905590506105ad8185610e76565b5f8381526002602090815260409182902054825185815260ff909116151591810191909152919550839133917f65d236b02f87ea95f18fce0e273e3e223e83a1e7882a27b791bd57649a6d9663910160405180910390a35050600101610363565b505f811161064f5760405162461bcd60e51b815260206004820152600e60248201526d6e6f7468696e6720746f2070617960901b604482015260640161031c565b6040516370a0823160e01b815230600482015281907f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316906370a0823190602401602060405180830381865afa1580156106b3573d5f803e3d5ffd5b505050506040513d601f19601f820116820180604052508101906106d79190610e30565b10156107185760405162461bcd60e51b815260206004820152601060248201526f626f6e757320706f6f6c20656d70747960801b604482015260640161031c565b8060035f8282546107299190610e76565b9091555050600480548391905f90610742908490610e76565b909155505060405163a9059cbb60e01b8152336004820152602481018290527f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03169063a9059cbb906044016020604051808303815f875af11580156107b1573d5f803e3d5ffd5b505050506040513d601f19601f820116820180604052508101906107d59190610e8f565b6108135760405162461bcd60e51b815260206004820152600f60248201526e1d1c985b9cd9995c8819985a5b1959608a1b604482015260640161031c565b604080518281526020810184905233917f5c3f6e98f212f4c64ffd7bb715de204a3c246ee0169b69424a0295aa72304e2c910160405180910390a2505050565b5f546001600160a01b0316331461087c5760405162461bcd60e51b815260040161031c90610eaa565b5f5460405163a9059cbb60e01b81526001600160a01b039182166004820152602481018390527f00000000000000000000000000000000000000000000000000000000000000009091169063a9059cbb906044016020604051808303815f875af11580156108ec573d5f803e3d5ffd5b505050506040513d601f19601f820116820180604052508101906109109190610e8f565b61094e5760405162461bcd60e51b815260206004820152600f60248201526e1d1c985b9cd9995c8819985a5b1959608a1b604482015260640161031c565b5f546040518281526001600160a01b03909116907f7084f5476618d8e60b11ef0d7d3f06914655adb8793e28ff7f018d4c76d505d59060200160405180910390a250565b5f546001600160a01b031633146109bb5760405162461bcd60e51b815260040161031c90610eaa565b5f5b82811015610a0a578160025f8686858181106109db576109db610e1c565b602090810292909201358352508101919091526040015f20805460ff19169115159190911790556001016109bd565b506040518281527f89b5076bcd8fbf7ab60637dcda6cf22d8d556d70e40b94cfc0ffda4692448f129060200160405180910390a1505050565b6040516370a0823160e01b81523060048201525f907f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316906370a0823190602401602060405180830381865afa158015610aa7573d5f803e3d5ffd5b505050506040513d601f19601f82011682018060405250810190610acb9190610e30565b905090565b5f546001600160a01b03163314610af95760405162461bcd60e51b815260040161031c90610eaa565b5f8054821515600160a01b0260ff60a01b199091161790556040517f73c72e6316305d5331524911633518964ce9a6074030dbe657e4d2b8a5e6685a90610b4590831515815260200190565b60405180910390a150565b5f546001600160a01b03163314610b795760405162461bcd60e51b815260040161031c90610eaa565b6001600160a01b038116610bbe5760405162461bcd60e51b815260206004820152600c60248201526b7a65726f206164647265737360a01b604482015260640161031c565b5f80546001600160a01b0319166001600160a01b0392909216919091179055565b5f8181526001602052604081205460ff1615610bfc57505f919050565b5f8281526002602052604090205460ff1615610c23575069152d02c7e14af6800000919050565b60405163c317c37760e01b8152600481018390525f907f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03169063c317c37790602401608060405180830381865afa158015610c88573d5f803e3d5ffd5b505050506040513d601f19601f82011682018060405250810190610cac9190610ecd565b50505090506064602882610cc09190610f0a565b610cca9190610f21565b9392505050565b5f8083601f840112610ce1575f80fd5b50813567ffffffffffffffff811115610cf8575f80fd5b6020830191508360208260051b8501011115610d12575f80fd5b9250929050565b5f8060208385031215610d2a575f80fd5b823567ffffffffffffffff811115610d40575f80fd5b610d4c85828601610cd1565b90969095509350505050565b5f60208284031215610d68575f80fd5b5035919050565b8015158114610d7c575f80fd5b50565b5f805f60408486031215610d91575f80fd5b833567ffffffffffffffff811115610da7575f80fd5b610db386828701610cd1565b9094509250506020840135610dc781610d6f565b809150509250925092565b5f60208284031215610de2575f80fd5b8135610cca81610d6f565b6001600160a01b0381168114610d7c575f80fd5b5f60208284031215610e11575f80fd5b8135610cca81610ded565b634e487b7160e01b5f52603260045260245ffd5b5f60208284031215610e40575f80fd5b5051919050565b5f60208284031215610e57575f80fd5b8151610cca81610ded565b634e487b7160e01b5f52601160045260245ffd5b80820180821115610e8957610e89610e62565b92915050565b5f60208284031215610e9f575f80fd5b8151610cca81610d6f565b6020808252600990820152683737ba1037bbb732b960b91b604082015260600190565b5f805f8060808587031215610ee0575f80fd5b8451602086015160408701519195509350610efa81610d6f565b6060959095015193969295505050565b8082028115828204841417610e8957610e89610e62565b5f82610f3b57634e487b7160e01b5f52601260045260245ffd5b50049056fea264697066735822122024c7fdc6245a835922304f03ebf9ff5985567a128887df21c1af2e61513359b264736f6c634300081a0033";
+const ERC20_ABI = ["function transfer(address to, uint256 amount) returns (bool)", "function balanceOf(address a) view returns (uint256)"];
+
+const $ = id => document.getElementById(id);
+const logEl = $("log");
+function log(msg, cls){ const d=document.createElement("div"); if(cls) d.className=cls; d.textContent=msg; logEl.appendChild(d); }
+$("paidCount").textContent = PAID_IDS.length;
+
+let provider, signer, bonusAddr = null;
+
+$("btnConnect").onclick = async () => {
+  try {
+    if (!window.ethereum) throw new Error("No wallet found in this browser.");
+    provider = new ethers.BrowserProvider(window.ethereum);
+    await provider.send("eth_requestAccounts", []);
+    const net = await provider.getNetwork();
+    if (net.chainId !== 56n) {
+      await window.ethereum.request({method:"wallet_switchEthereumChain", params:[{chainId:"0x38"}]});
+      provider = new ethers.BrowserProvider(window.ethereum);
+    }
+    signer = await provider.getSigner();
+    const addr = await signer.getAddress();
+    $("walletLine").textContent = "Connected: " + addr + (addr.toLowerCase() === OWNER_EXPECTED.toLowerCase() ? " ✓ owner wallet" : " ⚠ NOT the Talvio Scan owner wallet — funding must come from the owner wallet.");
+    $("btnDeploy").disabled = false;
+    log("Wallet connected: " + addr, "ok");
+  } catch(e){ log("Connect failed: " + (e.message||e), "err"); }
+};
+
+$("btnDeploy").onclick = async () => {
+  try {
+    $("btnDeploy").disabled = true;
+    const factory = new ethers.ContractFactory(BONUS_ABI, BONUS_BYTECODE, signer);
+    log("Deploying ScanBonus… confirm in your wallet.");
+    const c = await factory.deploy(TOKEN, NFT, CLAIM);
+    await c.waitForDeployment();
+    bonusAddr = await c.getAddress();
+    $("bonusLine").textContent = "ScanBonus: " + bonusAddr;
+    $("reportLine").textContent = bonusAddr;
+    $("btnFund").disabled = false; $("btnPaid").disabled = false;
+    log("Deployed: " + bonusAddr, "ok");
+  } catch(e){ log("Deploy failed: " + (e.message||e), "err"); $("btnDeploy").disabled = false; }
+};
+
+$("btnFund").onclick = async () => {
+  try {
+    if (!bonusAddr) throw new Error("Deploy first.");
+    $("btnFund").disabled = true;
+    const amount = ethers.parseUnits($("fundAmount").value.trim(), 18);
+    const token = new ethers.Contract(TOKEN, ERC20_ABI, signer);
+    log("Funding pool… confirm the transfer in your wallet.");
+    const tx = await token.transfer(bonusAddr, amount);
+    await tx.wait();
+    const bal = await token.balanceOf(bonusAddr);
+    $("fundLine").textContent = "Pool balance: " + ethers.formatUnits(bal, 18) + " $SCAN";
+    log("Funded. Pool balance: " + ethers.formatUnits(bal, 18) + " $SCAN", "ok");
+  } catch(e){ log("Fund failed: " + (e.message||e), "err"); $("btnFund").disabled = false; }
+};
+
+async function scanPaidIds() {
+  const SCANNED_TOPIC = ethers.id("Scanned(address,uint256,uint256,bool,bool,uint256)");
+  const RPCS = ["https://bsc-dataseed.binance.org", "https://bsc-dataseed1.defibit.io", "https://bsc-rpc.publicnode.com", "https://rpc.ankr.com/bsc"];
+  const latest = await provider.getBlockNumber();
+  const from0 = Math.max(0, latest - 1500000);
+  const paid = new Set();
+  let found = 0;
+  for (let from = from0; from <= latest; from += 4000) {
+    const to = Math.min(latest, from + 3999);
+    let logs = null;
+    for (const rpc of RPCS) {
+      try {
+        const p = new ethers.JsonRpcProvider(rpc);
+        logs = await p.getLogs({ address: NFT, topics: [SCANNED_TOPIC], fromBlock: from, toBlock: to });
+        break;
+      } catch(e) { /* try next endpoint */ }
+    }
+    if (!logs) { log("Log scan failed at block " + from + " — retry this step, it resumes safely.", "err"); continue; }
+    found += logs.length;
+    for (const l of logs) {
+      const data = l.data.slice(2);
+      if (BigInt("0x" + data.slice(64, 128)) !== 0n) paid.add(Number(BigInt(l.topics[2])));
+    }
+    if (logs.length) log("Scanned blocks " + from + "–" + to + ": " + logs.length + " scans, paid so far " + paid.size);
+  }
+  log("Log scan done: " + found + " scans, " + paid.size + " paid.", "ok");
+  return [...paid].sort((a, b) => a - b);
+}
+
+$("btnPaid").onclick = async () => {
+  try {
+    if (!bonusAddr) throw new Error("Deploy first.");
+    $("btnPaid").disabled = true;
+    if (!PAID_IDS.length) {
+      log("Scanning the chain for paid scans — this takes a few minutes, keep the page open.");
+      PAID_IDS = await scanPaidIds();
+      $("paidCount").textContent = PAID_IDS.length;
+    }
+    const bonus = new ethers.Contract(bonusAddr, BONUS_ABI, signer);
+    const BATCH = 300;
+    for (let i = 0; i < PAID_IDS.length; i += BATCH) {
+      const part = PAID_IDS.slice(i, i + BATCH);
+      log("Marking paid " + (i+1) + "–" + (i+part.length) + " of " + PAID_IDS.length + "…");
+      const tx = await bonus.setPaid(part, true);
+      await tx.wait();
+    }
+    $("paidLine").textContent = "Marked " + PAID_IDS.length + " paid scans.";
+    log("All paid scans marked.", "ok");
+  } catch(e){ log("Mark paid failed: " + (e.message||e), "err"); $("btnPaid").disabled = false; }
+};
+</script>
+</body>
+</html>
