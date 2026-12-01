@@ -1,11 +1,14 @@
 {
-  "generatedAtUtc": "2026-12-01T06:57:32Z",
+  "generatedAtUtc": "2026-12-01T08:40:07Z",
   "chainId": 56,
   "claim": "0xc64a804CB03019d9e438B4e1B0Dd5d0f3dC13a7a",
   "nft": "0x7De1Ee0E8E2228D2b7826dE5c9A330Bf8107372C",
-  "count": 1633,
-  "scanTotal": "41550000",
-  "wallets": 333,
+  "bonus": "0xf598cF00a7F7F356B217a946234F6e63BE414797",
+  "bonusOrbs": 1700,
+  "bonusScanTotal": "17050000",
+  "count": 1659,
+  "scanTotal": "41875000",
+  "wallets": 335,
   "top": [
     {
       "owner": "0xe56a377705c98fc05042a5c1cf8d45c8177cc452",
@@ -13,14 +16,14 @@
       "scan": "947500"
     },
     {
-      "owner": "0x269c3cf1d6c3c556fe9ab120f2c400721d82f682",
+      "owner": "0x25885ceb065f84536284446bf2fd2f8f2c10ca97",
       "count": 25,
       "scan": "835000"
     },
     {
-      "owner": "0x25885ceb065f84536284446bf2fd2f8f2c10ca97",
-      "count": 24,
-      "scan": "822500"
+      "owner": "0x269c3cf1d6c3c556fe9ab120f2c400721d82f682",
+      "count": 25,
+      "scan": "835000"
     },
     {
       "owner": "0xdac4b81f0be13634dd40122aedcfeab87b1b6942",
@@ -34,8 +37,8 @@
     },
     {
       "owner": "0x43eaaa3f1d0f6b4c9ea6dc4ba93d0d95341c5806",
-      "count": 20,
-      "scan": "725000"
+      "count": 21,
+      "scan": "737500"
     },
     {
       "owner": "0x729966bf13756137cb97a7af92e81b9aebce1ddd",
@@ -44,6 +47,11 @@
     },
     {
       "owner": "0x0cfb990c48d99e80d48ba52500d8e8fa653c953c",
+      "count": 26,
+      "scan": "610000"
+    },
+    {
+      "owner": "0xc3895356563af739d1d51d66aa0e4b1a87665f61",
       "count": 25,
       "scan": "597500"
     },
@@ -53,21 +61,16 @@
       "scan": "585000"
     },
     {
+      "owner": "0xb75c888715253b681fb33fb1f31a8c9b9e8829a9",
+      "count": 24,
+      "scan": "585000"
+    },
+    {
       "owner": "0xaf68d8f4554e0ae38ce8cbe54144e0ade319e161",
       "count": 24,
       "scan": "585000"
-    },
-    {
-      "owner": "0xc3895356563af739d1d51d66aa0e4b1a87665f61",
-      "count": 24,
-      "scan": "585000"
-    },
-    {
-      "owner": "0xb75c888715253b681fb33fb1f31a8c9b9e8829a9",
-      "count": 23,
-      "scan": "572500"
     }
   ],
   "how": "Open https://talvio.id/claims/<wallet lowercase>.json and submit every tx exactly.",
-  "note": "Withdrawals of $SCAN already earned. Submit each tx exactly as written. value is the amount the contract requires. It is not a swap and not a new mint."
+  "note": "Withdrawals of $SCAN already earned. Submit each tx exactly as written. value is the amount the contract requires. It is not a swap and not a new mint. The last tx, when present, is the CLAIM BONUS: it pays extra $SCAN on top of the claims above it (free Orbs +40%, paid Orbs +100,000 each) and its value is 0. Submit it after the claim txs."
 }

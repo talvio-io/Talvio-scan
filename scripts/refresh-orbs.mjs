@@ -26,12 +26,22 @@ import { dirname, join } from "node:path";
 
 const NFT = "0x7De1Ee0E8E2228D2b7826dE5c9A330Bf8107372C";
 const CLAIM = "0xc64a804CB03019d9e438B4e1B0Dd5d0f3dC13a7a";
+const BONUS = "0xf598cF00a7F7F356B217a946234F6e63BE414797";
 const SEL = {
   nextTokenId: "0x75794a3c",
   ownerOf: "0x6352211e",
   preview: "0xc317c377", // preview(uint256) -> amount, fee, claimable, opensAt
   claimed: "0xdbe7e3bd", // claimed(uint256)
+  bonused: "0xc803d446", // bonused(uint256) on the Claim Bonus contract
+  isPaid: "0xcd392a83", // isPaid(uint256) on the Claim Bonus contract
 };
+const CLAIM_BONUS_SEL = "0x1764303d"; // claimBonus(uint256[])
+const PAID_BONUS_WEI = 100000n * 1000000000000000000n;
+const bonusTxData = (ids) =>
+  CLAIM_BONUS_SEL +
+  padUint(32) +
+  padUint(ids.length) +
+  ids.map((id) => padUint(id)).join("");
 const RPCS = [
   "https://bsc-dataseed.binance.org",
   "https://bsc-dataseed1.defibit.io",
@@ -126,6 +136,7 @@ async function run() {
 
   const owners = {};
   const ready = [];
+  const bonusReady = [];
   let claimableNow = 0;
   let claimableScanTotal = 0n;
   const failures = [];
@@ -144,12 +155,25 @@ async function run() {
       const opensAt = word(prevHex, 3);
       if (amount === null || fee === null) throw new Error("bad preview");
       let unclaimed = false;
+      // Always read claimed(): the bonus is owed on already-claimed Orbs too.
+      const claimedHex = await call(CLAIM, SEL.claimed + padUint(id));
+      const isClaimed = word(claimedHex, 0) !== 0n;
       if (claimable) {
         // preview() can stay true after a claim; confirm with claimed().
-        const claimedHex = await call(CLAIM, SEL.claimed + padUint(id));
-        unclaimed = word(claimedHex, 0) === 0n;
+        unclaimed = !isClaimed;
       }
       (owners[owner] ??= []).push(id);
+      if ((isClaimed || unclaimed) && amount > 0n) {
+        const [bonusedHex, isPaidHex] = await Promise.all([
+          call(BONUS, SEL.bonused + padUint(id)),
+          call(BONUS, SEL.isPaid + padUint(id)),
+        ]);
+        if (word(bonusedHex, 0) === 0n) {
+          const paid = word(isPaidHex, 0) !== 0n;
+          const bonusWei = paid ? PAID_BONUS_WEI : (amount * 40n) / 100n;
+          bonusReady.push({ orbId: id, owner, bonusWei });
+        }
+      }
       if (unclaimed) {
         claimableNow++;
         claimableScanTotal += amount;
@@ -197,7 +221,7 @@ async function run() {
 
   const out = {
     generatedAtUtc: new Date().toISOString().replace(/\.\d+Z$/, "Z"),
-    contracts: { nft: NFT, claim: CLAIM },
+    contracts: { nft: NFT, claim: CLAIM, bonus: BONUS },
     nextTokenId: nextId,
     totalOrbs: total,
     claimableNow,
@@ -206,7 +230,7 @@ async function run() {
   };
   writeFileSync(OUT, JSON.stringify(out, null, 2) + "\n");
   const note =
-    "Withdrawals of $SCAN already earned. Submit each tx exactly as written. value is the amount the contract requires. It is not a swap and not a new mint.";
+    "Withdrawals of $SCAN already earned. Submit each tx exactly as written. value is the amount the contract requires. It is not a swap and not a new mint. The last tx, when present, is the CLAIM BONUS: it pays extra $SCAN on top of the claims above it (free Orbs +40%, paid Orbs +100,000 each) and its value is 0. Submit it after the claim txs.";
   const claimsDir = join(dirname(OUT), "claims");
   mkdirSync(claimsDir, { recursive: true });
   const byOwner = new Map();
@@ -215,9 +239,32 @@ async function run() {
     list.push(row);
     byOwner.set(row.owner, list);
   }
+  const bonusByOwner = new Map();
+  let bonusScanTotal = 0n;
+  for (const row of bonusReady) {
+    const list = bonusByOwner.get(row.owner) ?? [];
+    list.push(row);
+    bonusByOwner.set(row.owner, list);
+    bonusScanTotal += row.bonusWei;
+  }
   const keep = new Set();
-  for (const [owner, list] of byOwner) {
-    list.sort((a, b) => a.orbId - b.orbId);
+  const fileOwners = new Set([...byOwner.keys(), ...bonusByOwner.keys()]);
+  for (const owner of fileOwners) {
+    const list = (byOwner.get(owner) ?? []).sort((a, b) => a.orbId - b.orbId);
+    const blist = (bonusByOwner.get(owner) ?? []).sort((a, b) => a.orbId - b.orbId);
+    const claims = list.map(({ orbId, scan, opensAt, tx }) => ({ orbId, scan, opensAt, tx }));
+    let bonus = null;
+    if (blist.length) {
+      const ids = blist.map((r) => r.orbId);
+      const totalWei = blist.reduce((s, r) => s + r.bonusWei, 0n);
+      bonus = {
+        contract: BONUS,
+        orbIds: ids,
+        scan: (totalWei / 1000000000000000000n).toString(),
+        tx: { chainId: 56, to: BONUS, data: bonusTxData(ids), value: "0x0" },
+      };
+      claims.push({ bonusForOrbIds: ids, scan: bonus.scan, tx: bonus.tx });
+    }
     const name = owner + ".json";
     keep.add(name);
     writeFileSync(
@@ -227,7 +274,10 @@ async function run() {
         chainId: 56,
         note,
         count: list.length,
-        claims: list.map(({ orbId, scan, opensAt, tx }) => ({ orbId, scan, opensAt, tx })),
+        bonusCount: blist.length,
+        bonusScan: bonus ? bonus.scan : "0",
+        claims,
+        bonus,
       }) + "\n"
     );
   }
@@ -242,6 +292,9 @@ async function run() {
         chainId: 56,
         claim: CLAIM,
         nft: NFT,
+        bonus: BONUS,
+        bonusOrbs: bonusReady.length,
+        bonusScanTotal: (bonusScanTotal / 1000000000000000000n).toString(),
         count: ready.length,
         scanTotal: (claimableScanTotal / 1000000000000000000n).toString(),
         wallets: byOwner.size,
