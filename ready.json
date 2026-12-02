@@ -1,15 +1,20 @@
 {
-  "generatedAtUtc": "2026-12-01T08:40:07Z",
+  "generatedAtUtc": "2026-12-02T04:18:28Z",
   "chainId": 56,
   "claim": "0xc64a804CB03019d9e438B4e1B0Dd5d0f3dC13a7a",
   "nft": "0x7De1Ee0E8E2228D2b7826dE5c9A330Bf8107372C",
   "bonus": "0xf598cF00a7F7F356B217a946234F6e63BE414797",
-  "bonusOrbs": 1700,
-  "bonusScanTotal": "17050000",
-  "count": 1659,
-  "scanTotal": "41875000",
-  "wallets": 335,
+  "bonusOrbs": 1752,
+  "bonusScanTotal": "17785000",
+  "count": 1730,
+  "scanTotal": "44187500",
+  "wallets": 339,
   "top": [
+    {
+      "owner": "0x43eaaa3f1d0f6b4c9ea6dc4ba93d0d95341c5806",
+      "count": 23,
+      "scan": "1000000"
+    },
     {
       "owner": "0xe56a377705c98fc05042a5c1cf8d45c8177cc452",
       "count": 15,
@@ -27,16 +32,16 @@
     },
     {
       "owner": "0xdac4b81f0be13634dd40122aedcfeab87b1b6942",
-      "count": 24,
-      "scan": "775000"
+      "count": 26,
+      "scan": "800000"
     },
     {
       "owner": "0x67d16b3e18668ec0239fbd6f97012bb3fa8858d6",
-      "count": 20,
-      "scan": "772500"
+      "count": 21,
+      "scan": "785000"
     },
     {
-      "owner": "0x43eaaa3f1d0f6b4c9ea6dc4ba93d0d95341c5806",
+      "owner": "0x64cc181e2d0262fc18e5c9023705f963054baec1",
       "count": 21,
       "scan": "737500"
     },
@@ -47,28 +52,23 @@
     },
     {
       "owner": "0x0cfb990c48d99e80d48ba52500d8e8fa653c953c",
-      "count": 26,
-      "scan": "610000"
+      "count": 28,
+      "scan": "635000"
     },
     {
       "owner": "0xc3895356563af739d1d51d66aa0e4b1a87665f61",
-      "count": 25,
-      "scan": "597500"
+      "count": 27,
+      "scan": "622500"
     },
     {
-      "owner": "0x16ebd0489ab3e7a0e7eef8d178f28893aac94263",
-      "count": 24,
-      "scan": "585000"
+      "owner": "0xbaba930264153188c6c225f4e1e941cd5f44be67",
+      "count": 8,
+      "scan": "622500"
     },
     {
       "owner": "0xb75c888715253b681fb33fb1f31a8c9b9e8829a9",
-      "count": 24,
-      "scan": "585000"
-    },
-    {
-      "owner": "0xaf68d8f4554e0ae38ce8cbe54144e0ade319e161",
-      "count": 24,
-      "scan": "585000"
+      "count": 26,
+      "scan": "610000"
     }
   ],
   "how": "Open https://talvio.id/claims/<wallet lowercase>.json and submit every tx exactly.",
