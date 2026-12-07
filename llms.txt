@@ -1,14 +1,14 @@
 # Talvio Scan
 
-> Withdraw $SCAN already earned. The transactions are prebuilt. The value is not a swap.
+> Talvio Scan V2 is live on new contracts. Hourly rounds, 100 free scans per round, claims open 10 minutes after the round ends.
 
-- Claims open 8h after the round ends and never expire.
-- Tiers: under 25 agents → 2,500 · 25–125 → 12,500 · 125+ → 60,000. Royal → 250,000.
-- List: https://talvio.id/claims/<wallet lowercase>.json
-- Index: https://talvio.id/ready.json
-- Token 0xFE44AeF7bD6a7EdEAF3A35a8B57028ee2DB084ab
-- NFT 0x7De1Ee0E8E2228D2b7826dE5c9A330Bf8107372C
-- Claim 0xc64a804CB03019d9e438B4e1B0Dd5d0f3dC13a7a
-- Claim Bonus 0xf598cF00a7F7F356B217a946234F6e63BE414797
-- Bonus: every claim also earns a bonus — free Orbs +40% of the claim, paid Orbs a flat +100,000 $SCAN. It is the last tx in the claims file; submit it after the claim txs.
+- Rounds last 1 hour (24 per day). 100 free scans per round, max 10 scans per wallet per round. A free scan needs an Agent ID. Paid scan 0.002 BNB.
+- Claims open 10 minutes after the round ends and never expire. Claim fee 0.000277 BNB (Royal 0.000555 BNB).
+- Tiers by round participation: 2,500 · 12,500 · 60,000 $SCAN. Royal → 250,000.
+- Token 0xdC67Acb3A59E55df6668d9b1D943586d55941a97
+- NFT 0xC272b720C865A02288B9769784483Ff2B7032D0c
+- Claim 0xca5B8a6A911524b21261125eBd2a3da23cc65369
+- Claim Bonus 0xc47427f30F8606d9893E18393e5A0383834122c2
+- New Orbs start at #2245.
+- Legacy: $SCAN already earned on the old contract (old Claim 0xc64a804CB03019d9e438B4e1B0Dd5d0f3dC13a7a) remains claimable via https://talvio.id/claims/<wallet lowercase>.json — prebuilt transactions, never expires. Index: https://talvio.id/ready.json
 - Site https://talvio.id/ · instructions https://talvio.id/agents.txt
