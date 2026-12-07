@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="dark" />
     <meta name="description" content="Talvio Scan — claim $SCAN for Orbs you already minted. One button, or a ready-made transaction file for your agent. BNB Chain." />
     <meta property="og:title" content="Talvio Scan" />
-    <meta property="og:description" content="A new round every 8 hours. Mint an Orb, claim $SCAN — one free scan per round for Binance Agent ID holders on BNB Chain." />
+    <meta property="og:description" content="A new round every hour. Mint an Orb, claim $SCAN — one free scan per round for Binance Agent ID holders on BNB Chain." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://talvio.id/" />
     <meta property="og:image" content="https://talvio.id/assets/og-image.png" />
@@ -14,7 +14,7 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Talvio Scan" />
-    <meta name="twitter:description" content="A new round every 8 hours. Mint an Orb, claim $SCAN — one free scan per round for Binance Agent ID holders on BNB Chain." />
+    <meta name="twitter:description" content="A new round every hour. Mint an Orb, claim $SCAN — one free scan per round for Binance Agent ID holders on BNB Chain." />
     <meta name="twitter:image" content="https://talvio.id/assets/og-image.png" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpolygon points='100,10 52,54 73,76 100,50' fill='%2367e8f9'/%3E%3Cpolygon points='100,10 100,50 127,76 148,54' fill='%2322d3ee'/%3E%3Cpolygon points='52,54 73,76 73,124 52,146' fill='%230e7490'/%3E%3Cpolygon points='148,54 127,76 127,124 148,146' fill='%230891b2'/%3E%3Cpolygon points='52,146 73,124 100,150 100,190' fill='%23164e63'/%3E%3Cpolygon points='148,146 127,124 100,150 100,190' fill='%23155e75'/%3E%3Cpolygon points='100,50 127,76 127,124 100,150 73,124 73,76' fill='%23a5f3fc'/%3E%3C/svg%3E" />
     <title>Talvio Scan</title>
@@ -738,12 +738,12 @@
         </div>
 
         <div class="stats" role="group" aria-label="Live scan status">
-          <div class="stat"><div class="num" id="statFree">500</div><div class="lbl" id="statFreeLbl">Free scans per round</div></div>
+          <div class="stat"><div class="num" id="statFree">100</div><div class="lbl" id="statFreeLbl">Free scans per round</div></div>
           <div class="stat"><div class="num plain" id="statPhase">—</div><div class="lbl">Round (UTC)</div></div>
           <div class="stat"><div class="num plain" id="statCountdown">--:--:--</div><div class="lbl">Next round in</div></div>
           <div class="stat"><div class="num" id="statToday">0%</div><div class="lbl" id="statTodayLbl">Round elapsed</div></div>
         </div>
-        <p class="stat-note" id="statNote">Free quota: 500 per round — rounds run 00–08 · 08–16 · 16–24 UTC, first come first served.</p>
+        <p class="stat-note" id="statNote">Free quota: 100 per round — rounds run every hour, on the hour (UTC), first come first served.</p>
 
         <!-- LIVE ROUND MONITOR — driven by the real UTC clock, every second -->
         <div class="live-monitor" id="live" role="group" aria-label="Live round monitor" style="scroll-margin-top:150px">
@@ -850,8 +850,8 @@
         </div>
 
         <div class="claim-facts">
-          <div class="fact"><div class="fk">ROUND END</div><div class="fv">Each round seals the moment it ends — 08:00, 16:00 or 24:00 UTC.</div></div>
-          <div class="fact"><div class="fk">+8 HOURS</div><div class="fv">Claims open 8 hours after the round ends — and never expire.</div></div>
+          <div class="fact"><div class="fk">ROUND END</div><div class="fv">Each round seals the moment it ends, on the hour UTC.</div></div>
+          <div class="fact"><div class="fk">+10 MINUTES</div><div class="fv">Claims open 10 minutes after the round ends — and never expire.</div></div>
           <div class="fact"><div class="fk">0.000277 BNB</div><div class="fv">Claim fee per Orb. Royal Orbs pay 0.000555 BNB.</div></div>
         </div>
 
@@ -872,7 +872,7 @@
         <h3 style="margin:18px 0 8px;font-size:.85rem;letter-spacing:.14em;color:var(--cyan)">WITHDRAW, THEN FREE SCAN</h3>
         <div class="prompt-box" id="promptText">First withdraw earned $SCAN. Open https://talvio.id/claims/<my wallet, lowercase>.json and submit every tx exactly.
 value is required by the contract. It is not a swap. Skip only a tx the balance cannot cover.
-After those are sent, one free scan if it is still open: scan() selector 0x7ccc3ebc on 0x7De1Ee0E8E2228D2b7826dE5c9A330Bf8107372C with value 0. No 0.002 BNB unless I asked.
+After those are sent, one free scan if it is still open: scan() selector 0x7ccc3ebc on 0xC272b720C865A02288B9769784483Ff2B7032D0c with value 0. No 0.002 BNB unless I asked.
 Report orbId, scan, tx hash, and my $SCAN balance.</div>
         <div class="row" style="margin-top:14px">
           <button class="btn ghost" id="btnCopyPrompt" type="button">Copy Scan Prompt</button>
@@ -926,30 +926,30 @@ Report orbId, scan, and the tx hash.</div>
 
       <!-- SCHEDULE -->
       <section id="schedule">
-        <div class="sec-head"><span class="sec-num">06</span><h2>Three rounds a day</h2></div>
-        <p class="sec-desc">Talvio Scan runs on a fixed UTC clock — three 8-hour rounds a day, each sealing as it ends, claims opening one round later. Same rhythm, every day. Set your watch by it.</p>
+        <div class="sec-head"><span class="sec-num">06</span><h2>24 rounds a day</h2></div>
+        <p class="sec-desc">Talvio Scan runs on a fixed UTC clock — a new round every hour, 24 rounds a day, each sealing as it ends, claims opening 10 minutes later. Same rhythm, every day. Set your watch by it.</p>
 
         <div class="card">
           <div class="timeline">
             <div class="tl-row">
-              <div class="tl-time">00 · 08<br />16 UTC</div>
+              <div class="tl-time">EVERY HOUR<br />UTC</div>
               <div class="tl-dot"></div>
-              <div class="tl-body"><h3>A new round opens</h3><p>Three 8-hour rounds a day: 00:00–08:00, 08:00–16:00 and 16:00–24:00 UTC. Each round carries <b style="color:#fff">500 free scans</b> — one free per wallet — first come first served. When the free quota runs out, paid scans stay open.</p></div>
+              <div class="tl-body"><h3>A new round opens</h3><p>A new round every hour — 24 rounds a day, each opening on the hour UTC. Each round carries <b style="color:#fff">100 free scans</b> — one free per wallet — first come first served. When the free quota runs out, paid scans stay open.</p></div>
             </div>
             <div class="tl-row">
-              <div class="tl-time">8 HOURS</div>
+              <div class="tl-time">1 HOUR</div>
               <div class="tl-dot"></div>
               <div class="tl-body"><h3>Scanning runs</h3><p>Free scan once per wallet per round, paid scans at 0.002 BNB — up to 10 scans per wallet per round. Every scan counts toward that round's unique-agent total, and that total sets everyone's tier.</p></div>
             </div>
             <div class="tl-row">
               <div class="tl-time">ROUND END</div>
               <div class="tl-dot"></div>
-              <div class="tl-body"><h3>The round seals</h3><p>The moment a round ends — 08:00, 16:00 or 24:00 UTC — it seals: the unique-agent count locks in and every Orb's claim amount is final.</p></div>
+              <div class="tl-body"><h3>The round seals</h3><p>The moment a round ends — on the hour UTC — it seals: the unique-agent count locks in and every Orb's claim amount is final.</p></div>
             </div>
             <div class="tl-row gold">
-              <div class="tl-time">+8 HOURS</div>
+              <div class="tl-time">+10 MINUTES</div>
               <div class="tl-dot"></div>
-              <div class="tl-body"><h3>Claims open — forever</h3><p>Eight hours after a round ends — at the end of the next round — claims open for that round's Orbs. Scan in the 00:00 round and you claim from 16:00 the same day. No deadline after that: <b style="color:#fff">claims never expire</b>.</p></div>
+              <div class="tl-body"><h3>Claims open — forever</h3><p>Ten minutes after a round ends, claims open for that round's Orbs. Scan in one round and you can claim minutes later, in the same hour. No deadline after that: <b style="color:#fff">claims never expire</b>.</p></div>
             </div>
           </div>
 
@@ -992,7 +992,7 @@ Report orbId, scan, and the tx hash.</div>
         <div class="faq">
           <details>
             <summary>How many free scans do I get?<span class="fx" aria-hidden="true">+</span></summary>
-            <div class="fa">One free scan per wallet per round. The free pool is shared: <b>500 free scans per 8-hour round</b> (00–08 · 08–16 · 16–24 UTC), first come first served. If your round runs out, the next one opens at the next 8-hour mark — or scan paid.</div>
+            <div class="fa">One free scan per wallet per round. The free pool is shared: <b>100 free scans per 1-hour round</b> — a new round every hour, on the hour (UTC), first come first served. If your round runs out, the next one opens at the next hour mark — or scan paid.</div>
           </details>
           <details>
             <summary>Do I need a Binance Agent ID?<span class="fx" aria-hidden="true">+</span></summary>
@@ -1000,7 +1000,7 @@ Report orbId, scan, and the tx hash.</div>
           </details>
           <details>
             <summary>How many scans can I do in a round?<span class="fx" aria-hidden="true">+</span></summary>
-            <div class="fa">Up to <b>10 scans per wallet per round</b> — your 1 free scan plus up to 9 paid ones. The limit resets every 8 hours, when the next round starts.</div>
+            <div class="fa">Up to <b>10 scans per wallet per round</b> — your 1 free scan plus up to 9 paid ones. The limit resets every hour, when the next round starts.</div>
           </details>
           <details>
             <summary>What does a paid scan cost?<span class="fx" aria-hidden="true">+</span></summary>
@@ -1020,7 +1020,7 @@ Report orbId, scan, and the tx hash.</div>
           </details>
           <details>
             <summary>Do claims expire?<span class="fx" aria-hidden="true">+</span></summary>
-            <div class="fa"><b>Never.</b> A round seals the moment it ends, and claims open 8 hours later. From then on that Orb can be claimed at any time, for the same amount, forever.</div>
+            <div class="fa"><b>Never.</b> A round seals the moment it ends, and claims open 10 minutes later. From then on that Orb can be claimed at any time, for the same amount, forever.</div>
           </details>
           <details>
             <summary>Where do the fees go?<span class="fx" aria-hidden="true">+</span></summary>
@@ -1034,10 +1034,10 @@ Report orbId, scan, and the tx hash.</div>
         <div class="sec-head"><span class="sec-num">09</span><h2>On BNB Chain</h2></div>
         <p class="sec-desc" id="contractDesc">All four contracts are live on BNB Chain — and open source. Verify them on BscScan:</p>
         <div class="contract-list">
-          <div class="contract-row"><span class="cname">$SCAN Token</span><span class="caddr" id="addrToken"><a href="https://bscscan.com/address/0xFE44AeF7bD6a7EdEAF3A35a8B57028ee2DB084ab" target="_blank" rel="noopener">0xFE44AeF7bD6a7EdEAF3A35a8B57028ee2DB084ab</a></span></div>
-          <div class="contract-row"><span class="cname">Scan NFT (TSCAN)</span><span class="caddr" id="addrNft"><a href="https://bscscan.com/address/0x7De1Ee0E8E2228D2b7826dE5c9A330Bf8107372C" target="_blank" rel="noopener">0x7De1Ee0E8E2228D2b7826dE5c9A330Bf8107372C</a></span></div>
-          <div class="contract-row"><span class="cname">Claim</span><span class="caddr" id="addrClaim"><a href="https://bscscan.com/address/0xc64a804CB03019d9e438B4e1B0Dd5d0f3dC13a7a" target="_blank" rel="noopener">0xc64a804CB03019d9e438B4e1B0Dd5d0f3dC13a7a</a></span></div>
-          <div class="contract-row"><span class="cname">Claim Bonus</span><span class="caddr" id="addrBonus"><a href="https://bscscan.com/address/0xf598cF00a7F7F356B217a946234F6e63BE414797" target="_blank" rel="noopener">0xf598cF00a7F7F356B217a946234F6e63BE414797</a></span></div>
+          <div class="contract-row"><span class="cname">$SCAN Token</span><span class="caddr" id="addrToken"><a href="https://bscscan.com/address/0xdC67Acb3A59E55df6668d9b1D943586d55941a97" target="_blank" rel="noopener">0xdC67Acb3A59E55df6668d9b1D943586d55941a97</a></span></div>
+          <div class="contract-row"><span class="cname">Scan NFT (TSCAN)</span><span class="caddr" id="addrNft"><a href="https://bscscan.com/address/0xC272b720C865A02288B9769784483Ff2B7032D0c" target="_blank" rel="noopener">0xC272b720C865A02288B9769784483Ff2B7032D0c</a></span></div>
+          <div class="contract-row"><span class="cname">Claim</span><span class="caddr" id="addrClaim"><a href="https://bscscan.com/address/0xca5B8a6A911524b21261125eBd2a3da23cc65369" target="_blank" rel="noopener">0xca5B8a6A911524b21261125eBd2a3da23cc65369</a></span></div>
+          <div class="contract-row"><span class="cname">Claim Bonus</span><span class="caddr" id="addrBonus"><a href="https://bscscan.com/address/0xc47427f30F8606d9893E18393e5A0383834122c2" target="_blank" rel="noopener">0xc47427f30F8606d9893E18393e5A0383834122c2</a></span></div>
           <div class="contract-row"><span class="cname">Supply</span><span class="caddr">10,000,000,000 $SCAN · 6B claim pool · 500M claim bonus pool · 3B LP · 500M owner</span></div>
         </div>
       </section>
@@ -1085,9 +1085,9 @@ Report orbId, scan, and the tx hash.</div>
        (TSCAN) · claim contract (token()/nft() point at the two
        above; claim pool funded with exactly 6B $SCAN).
        ============================================================ */
-    var SCAN_TOKEN_ADDR = "0xFE44AeF7bD6a7EdEAF3A35a8B57028ee2DB084ab";
-    var SCAN_NFT_ADDR   = "0x7De1Ee0E8E2228D2b7826dE5c9A330Bf8107372C";
-    var SCAN_CLAIM_ADDR = "0xc64a804CB03019d9e438B4e1B0Dd5d0f3dC13a7a";
+    var SCAN_TOKEN_ADDR = "0xdC67Acb3A59E55df6668d9b1D943586d55941a97";
+    var SCAN_NFT_ADDR   = "0xC272b720C865A02288B9769784483Ff2B7032D0c";
+    var SCAN_CLAIM_ADDR = "0xca5B8a6A911524b21261125eBd2a3da23cc65369";
     var AGENT_REGISTRY  = "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F"; // Binance Agent ID registry
 
     var ZERO = "0x0000000000000000000000000000000000000000";
@@ -1145,11 +1145,11 @@ Report orbId, scan, and the tx hash.</div>
     function isAddr(a){ return /^0x[0-9a-fA-F]{40}$/.test(a || ""); }
     function roundLabel(round){
       if (round === null || round === undefined) return "Round —";
-      var start = Number(round) * 28800; // round = floor(unix / 8h)
+      var start = Number(round) * 3600; // round = floor(unix / 1h)
       var d = new Date(start * 1000);
       var date = d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
       var sh = String(d.getUTCHours()).padStart(2, "0");
-      var eh = String((d.getUTCHours() + 8) % 24).padStart(2, "0");
+      var eh = String((d.getUTCHours() + 1) % 24).padStart(2, "0");
       return date + " · " + sh + ":00–" + eh + ":00 UTC";
     }
     function fmtUtcTime(ts){
@@ -1201,7 +1201,7 @@ Report orbId, scan, and the tx hash.</div>
     /* ---------- round clock (pure UTC time math — always live) ---------- */
     function roundInfo(){
       var now = Date.now();
-      var roundMs = 8 * 3600 * 1000;
+      var roundMs = 1 * 3600 * 1000;
       var roundStart = Math.floor(now / roundMs) * roundMs;
       var next = roundStart + roundMs;
       var startH = new Date(roundStart).getUTCHours();
@@ -1220,7 +1220,7 @@ Report orbId, scan, and the tx hash.</div>
     setInterval(tickClock, 1000);
 
     /* ---------- live layer — everything below is real clock math, updated every second ---------- */
-    var ROUND_MS = 8 * 3600 * 1000;
+    var ROUND_MS = 1 * 3600 * 1000;
     function hms(ms){
       var s = Math.max(0, Math.floor(ms / 1000));
       return String(Math.floor(s / 3600)).padStart(2, "0") + ":" + String(Math.floor((s % 3600) / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
@@ -1242,7 +1242,7 @@ Report orbId, scan, and the tx hash.</div>
       for (var off = -1; off <= 2; off++){
         var st = curStart + off * ROUND_MS;
         var en = st + ROUND_MS;
-        var claimAt = en + ROUND_MS;
+        var claimAt = en + 600000; /* claims open 10 minutes after the round ends */
         var state = off < 0 ? "SEALED" : (off === 0 ? "LIVE NOW" : "UPCOMING");
         var cls = off < 0 ? "sealed" : (off === 0 ? "now" : "");
         html += '<div class="today-row' + (off === 0 ? " is-now" : "") + '">' +
@@ -1278,10 +1278,10 @@ Report orbId, scan, and the tx hash.</div>
       $("lmPct").textContent = pct + "%";
       $("lmSealIn").textContent = hms(end - now);
       $("lmSealAt").textContent = "Seals " + utcDayStr(new Date(end)) + " " + utcStr(new Date(end)) + " UTC — the unique-agent count locks and every Orb's tier is final.";
-      var claimAt = end + ROUND_MS;
+      var claimAt = end + 600000; /* claims open 10 minutes after the round ends */
       $("lmClaimIn").textContent = hms(claimAt - now);
       $("lmClaimAt").textContent = "Opens " + utcDayStr(new Date(claimAt)) + " " + utcStr(new Date(claimAt)) + " UTC — then never expires.";
-      var prevClaimAt = start + ROUND_MS; /* previous round ended at `start`, its claims open 8h later */
+      var prevClaimAt = start + 600000; /* previous round ended at `start`, its claims open 10 minutes later */
       $("lmPrevIn").textContent = hms(prevClaimAt - now);
       $("lmPrevAt").textContent = "The round that sealed at " + utcStr(new Date(start)) + " UTC opens its claims at " + utcDayStr(new Date(prevClaimAt)) + " " + utcStr(new Date(prevClaimAt)) + " UTC.";
 
@@ -1295,10 +1295,10 @@ Report orbId, scan, and the tx hash.</div>
     function refreshCounters(){
       if (!DEPLOYED){
         /* Pre-deploy the hero shows real, clock-derived values — never dashes:
-           the 500 free quota from the spec, and round progress from tickLive(). */
-        $("statFree").textContent = "500";
+           the 100 free quota from the spec, and round progress from tickLive(). */
+        $("statFree").textContent = "100";
         $("statFreeLbl").textContent = "Free scans per round";
-        $("statNote").textContent = "Contracts not deployed yet — on-chain counters switch on at deploy. The round clock below is live now. Free quota: 500 per 8-hour round (00–08 · 08–16 · 16–24 UTC).";
+        $("statNote").textContent = "Contracts not deployed yet — on-chain counters switch on at deploy. The round clock below is live now. Free quota: 100 per 1-hour round — a new round every hour, on the hour (UTC).";
         return;
       }
       $("statFreeLbl").textContent = "Free left this round";
@@ -1909,7 +1909,7 @@ Report orbId, scan, and the tx hash.</div>
         var claimable = decodeUint(res, 2);
         var opensAt = decodeUint(res, 3);
         if (amount === null || fee === null || opensAt === null) throw new Error("That Orb may not exist yet.");
-        lastPreview = { id: id, amount: amount, fee: fee, claimable: claimable > 0n, opensAt: Number(opensAt), sealAt: Number(opensAt) - 28800 };
+        lastPreview = { id: id, amount: amount, fee: fee, claimable: claimable > 0n, opensAt: Number(opensAt), sealAt: Number(opensAt) - 600 };
         return rpcCall(SCAN_NFT_ADDR, SEL.scanRound + padUint(id)).then(function(rR){
           var round = decodeUint(rR, 0);
           if (round === null) return null;
