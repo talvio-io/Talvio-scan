@@ -1,14 +1,14 @@
 {
-  "generatedAtUtc": "2026-12-06T18:55:09Z",
+  "generatedAtUtc": "2026-12-07T01:07:19Z",
   "chainId": 56,
   "claim": "0xc64a804CB03019d9e438B4e1B0Dd5d0f3dC13a7a",
   "nft": "0x7De1Ee0E8E2228D2b7826dE5c9A330Bf8107372C",
   "bonus": "0xf598cF00a7F7F356B217a946234F6e63BE414797",
-  "bonusOrbs": 2137,
-  "bonusScanTotal": "21055000",
-  "count": 2098,
-  "scanTotal": "51685000",
-  "wallets": 353,
+  "bonusOrbs": 2157,
+  "bonusScanTotal": "21269000",
+  "count": 2118,
+  "scanTotal": "52220000",
+  "wallets": 356,
   "top": [
     {
       "owner": "0xdac4b81f0be13634dd40122aedcfeab87b1b6942",
@@ -17,18 +17,18 @@
     },
     {
       "owner": "0x43eaaa3f1d0f6b4c9ea6dc4ba93d0d95341c5806",
-      "count": 37,
-      "scan": "1165000"
+      "count": 38,
+      "scan": "1167500"
     },
     {
       "owner": "0xbaba930264153188c6c225f4e1e941cd5f44be67",
-      "count": 22,
-      "scan": "1025000"
+      "count": 23,
+      "scan": "1027500"
     },
     {
       "owner": "0x37392b69e817c0c9c06e919a64e862eaba2b7be3",
-      "count": 20,
-      "scan": "962500"
+      "count": 21,
+      "scan": "965000"
     },
     {
       "owner": "0xe56a377705c98fc05042a5c1cf8d45c8177cc452",
@@ -37,13 +37,13 @@
     },
     {
       "owner": "0x67d16b3e18668ec0239fbd6f97012bb3fa8858d6",
-      "count": 33,
-      "scan": "925000"
+      "count": 34,
+      "scan": "927500"
     },
     {
       "owner": "0x64cc181e2d0262fc18e5c9023705f963054baec1",
-      "count": 35,
-      "scan": "902500"
+      "count": 36,
+      "scan": "905000"
     },
     {
       "owner": "0x9cb87807c0eb07ae2f2376e8bb4a2d92cdb366b9",
@@ -67,8 +67,8 @@
     },
     {
       "owner": "0xc3895356563af739d1d51d66aa0e4b1a87665f61",
-      "count": 41,
-      "scan": "787500"
+      "count": 42,
+      "scan": "790000"
     }
   ],
   "how": "Open https://talvio.id/claims/<wallet lowercase>.json and submit every tx exactly.",
