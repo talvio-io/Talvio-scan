@@ -107,9 +107,28 @@ async function loadMig(){
 }
 async function connect(){
   if(!window.ethereum){ $("connState").innerHTML = '<span class="err">No wallet found — open this page in your wallet browser (OKX).</span>'; return; }
+  try{ await window.ethereum.request({method:"eth_requestAccounts"}); }
+  catch(e){ $("connState").innerHTML = '<span class="err">Wallet connection rejected — tap CONNECT WALLET and approve it in the wallet.</span>'; return; }
+  // Ask the wallet to switch to BNB Chain (56 / 0x38) instead of just refusing.
+  let chainId = await window.ethereum.request({method:"eth_chainId"});
+  if(chainId !== "0x38"){
+    $("connState").textContent = "Switching the wallet to BNB Chain — approve it in the wallet…";
+    try{
+      await window.ethereum.request({method:"wallet_switchEthereumChain", params:[{chainId:"0x38"}]});
+    }catch(e){
+      if(e && e.code === 4902){
+        try{
+          await window.ethereum.request({method:"wallet_addEthereumChain", params:[{chainId:"0x38", chainName:"BNB Smart Chain", nativeCurrency:{name:"BNB", symbol:"BNB", decimals:18}, rpcUrls:["https://bsc-dataseed.binance.org"], blockExplorerUrls:["https://bscscan.com"]}]});
+          await window.ethereum.request({method:"wallet_switchEthereumChain", params:[{chainId:"0x38"}]});
+        }catch(e2){ $("connState").innerHTML = '<span class="err">Could not add/switch to BNB Chain — switch the network to BNB Chain inside the wallet app, then tap CONNECT WALLET again.</span>'; return; }
+      }else{
+        $("connState").innerHTML = '<span class="err">Network switch was not approved — tap CONNECT WALLET and approve the switch to BNB Chain (56).</span>'; return;
+      }
+    }
+    chainId = await window.ethereum.request({method:"eth_chainId"});
+    if(chainId !== "0x38"){ $("connState").innerHTML = '<span class="err">Still not on BNB Chain — switch the network inside the wallet app, then tap CONNECT WALLET again.</span>'; return; }
+  }
   provider = new ethers.BrowserProvider(window.ethereum);
-  const net = await provider.getNetwork();
-  if(net.chainId !== 56n){ $("connState").innerHTML = '<span class="err">Wrong network — switch the wallet to BNB Chain (56).</span>'; return; }
   signer = await provider.getSigner(); account = await signer.getAddress();
   const bal = await provider.getBalance(account);
   $("connState").innerHTML = '<span class="ok">Connected:</span> <code>' + account + '</code><br>Balance: ' + ethers.formatEther(bal) + ' BNB' +
