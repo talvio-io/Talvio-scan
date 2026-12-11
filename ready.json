@@ -1,14 +1,14 @@
 {
-  "generatedAtUtc": "2026-12-10T08:33:43Z",
+  "generatedAtUtc": "2026-12-11T02:04:09Z",
   "chainId": 56,
   "claim": "0xc64a804CB03019d9e438B4e1B0Dd5d0f3dC13a7a",
   "nft": "0x7De1Ee0E8E2228D2b7826dE5c9A330Bf8107372C",
   "bonus": "0xf598cF00a7F7F356B217a946234F6e63BE414797",
-  "bonusOrbs": 2349,
-  "bonusScanTotal": "22065000",
-  "count": 2301,
-  "scanTotal": "53920000",
-  "wallets": 360,
+  "bonusOrbs": 2373,
+  "bonusScanTotal": "22089000",
+  "count": 2324,
+  "scanTotal": "53977500",
+  "wallets": 361,
   "top": [
     {
       "owner": "0xdac4b81f0be13634dd40122aedcfeab87b1b6942",
@@ -22,18 +22,18 @@
     },
     {
       "owner": "0x43eaaa3f1d0f6b4c9ea6dc4ba93d0d95341c5806",
-      "count": 48,
-      "scan": "1212500"
+      "count": 49,
+      "scan": "1215000"
     },
     {
       "owner": "0x64cc181e2d0262fc18e5c9023705f963054baec1",
-      "count": 46,
-      "scan": "1187500"
+      "count": 47,
+      "scan": "1190000"
     },
     {
       "owner": "0x37392b69e817c0c9c06e919a64e862eaba2b7be3",
-      "count": 31,
-      "scan": "1010000"
+      "count": 33,
+      "scan": "1015000"
     },
     {
       "owner": "0xe56a377705c98fc05042a5c1cf8d45c8177cc452",
@@ -47,13 +47,18 @@
     },
     {
       "owner": "0x5fc90a14715bb0ab96f81962f856f3eae4f1a728",
-      "count": 37,
-      "scan": "897500"
+      "count": 38,
+      "scan": "900000"
     },
     {
       "owner": "0x9cb87807c0eb07ae2f2376e8bb4a2d92cdb366b9",
       "count": 29,
       "scan": "875000"
+    },
+    {
+      "owner": "0x0cfb990c48d99e80d48ba52500d8e8fa653c953c",
+      "count": 53,
+      "scan": "837500"
     },
     {
       "owner": "0x25885ceb065f84536284446bf2fd2f8f2c10ca97",
@@ -64,11 +69,6 @@
       "owner": "0x269c3cf1d6c3c556fe9ab120f2c400721d82f682",
       "count": 25,
       "scan": "835000"
-    },
-    {
-      "owner": "0x0cfb990c48d99e80d48ba52500d8e8fa653c953c",
-      "count": 51,
-      "scan": "832500"
     }
   ],
   "how": "Open https://talvio.id/claims/<wallet lowercase>.json and submit every tx exactly.",
