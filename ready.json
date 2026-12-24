@@ -1,5 +1,5 @@
 {
-  "generatedAtUtc": "2026-12-24T16:38:26Z",
+  "generatedAtUtc": "2026-12-24T21:39:14Z",
   "chainId": 56,
   "claim": "0xc64a804CB03019d9e438B4e1B0Dd5d0f3dC13a7a",
   "nft": "0x7De1Ee0E8E2228D2b7826dE5c9A330Bf8107372C",
@@ -66,7 +66,7 @@
       "scan": "845000"
     },
     {
-      "owner": "0x25885ceb065f84536284446bf2fd2f8f2c10ca97",
+      "owner": "0x269c3cf1d6c3c556fe9ab120f2c400721d82f682",
       "count": 25,
       "scan": "835000"
     }
