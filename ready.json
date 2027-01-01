@@ -1,13 +1,13 @@
 {
-  "generatedAtUtc": "2027-01-01T02:03:11Z",
+  "generatedAtUtc": "2027-01-01T09:52:35Z",
   "chainId": 56,
   "claim": "0xc64a804CB03019d9e438B4e1B0Dd5d0f3dC13a7a",
   "nft": "0x7De1Ee0E8E2228D2b7826dE5c9A330Bf8107372C",
   "bonus": "0xf598cF00a7F7F356B217a946234F6e63BE414797",
-  "bonusOrbs": 2713,
-  "bonusScanTotal": "23221000",
-  "count": 2655,
-  "scanTotal": "56785000",
+  "bonusOrbs": 2716,
+  "bonusScanTotal": "23224000",
+  "count": 2658,
+  "scanTotal": "56792500",
   "wallets": 370,
   "top": [
     {
@@ -52,8 +52,8 @@
     },
     {
       "owner": "0xb75c888715253b681fb33fb1f31a8c9b9e8829a9",
-      "count": 89,
-      "scan": "907500"
+      "count": 90,
+      "scan": "910000"
     },
     {
       "owner": "0x9cb87807c0eb07ae2f2376e8bb4a2d92cdb366b9",
